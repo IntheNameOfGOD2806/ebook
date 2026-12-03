@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="underdark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tủ Sách Ebook Tiếng Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: "Cormorant Garamond", "Georgia", serif;
+      --font-ui: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    }
+    [data-theme="underdark"] {
+      --bg: #0d0c14;
+      --card: #161423;
+      --text: #ddd8e8;
+      --muted: #988fad;
+      --heading: #f2ecff;
+      --accent: #a78bfa;
+      --border: rgba(167, 139, 250, 0.18);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f6f5fa;
+      --card: #ffffff;
+      --text: #23222b;
+      --muted: #666375;
+      --heading: #12101a;
+      --accent: #5e3b94;
+      --border: rgba(35, 34, 43, 0.12);
+      --shadow: 0 10px 28px rgba(18, 16, 26, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .lib-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lib-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .lib-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      margin: 0;
+      color: var(--heading);
+      line-height: 1.08;
+    }
+    .lib-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .book-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--accent));
+    }
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent, var(--accent));
+    }
+    .card-series {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--card-accent, var(--accent));
+      font-weight: 600;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--heading);
+    }
+    .card-orig {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+    .card-summary {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 4px 0;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 10%, transparent);
+      color: var(--text);
+    }
+    .card-action {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(135deg, #6d28d9, var(--card-accent, #8b5cf6));
+      transition: opacity 0.15s;
+    }
+    .card-action:hover { opacity: 0.92; }
+    .lib-footer {
+      margin-top: 56px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="lib-header">
+      <div>
+        <div class="lib-eyebrow">Thư Viện Cá Nhân</div>
+        <h1 class="lib-title">Tủ Sách Ebook Tiếng Việt</h1>
+        <p class="lib-sub">2 tác phẩm · Tổng cộng ~93,158 từ đã biên dịch</p>
+      </div>
+      <button class="theme-btn" id="libThemeBtn">☀️ Giao diện sáng</button>
+    </header>
+
+    <section class="grid">
+      
+      <article class="book-card" style="--card-accent: #a78bfa;">
+        <div class="card-series">Huyền Thoại Drizzt · Quyển I</div>
+        <h2 class="card-title">Quê Hương</h2>
+        <div class="card-orig">Homeland · R.A. Salvatore</div>
+        <p class="card-summary">Câu chuyện khởi nguồn của Drizzt Do&#x27;Urden tại Menzoberranzan — thành phố ngầm tàn khốc của tộc Tiên Hắc Ám drow trong thế giới Underdark.</p>
+        <div class="card-meta">
+          <span class="pill">Đang dịch · Hoàn thành Phần Một</span>
+          <span class="pill">7 phần/chương</span>
+          <span class="pill">~26,455 từ</span>
+        </div>
+        <a class="card-action" href="dist/homeland.html">Đọc ngay →</a>
+      </article>
+        
+
+      <article class="book-card" style="--card-accent: #38bdf8;">
+        <div class="card-series">Makeine: Too Many Losing Heroines! · Tập 9</div>
+        <h2 class="card-title">Quá Nhiều Nữ Chính Thua Cuộc! — Tập 9</h2>
+        <div class="card-orig">Make Heroine ga Oosugiru! Vol. 9 · Takibi Amamori</div>
+        <p class="card-summary">Bị cuốn vào kế hoạch của Mizushima Koharu nhằm thúc đẩy tình cảm với Sakurai Hiroto, Nukumizu và Yanami cùng nhóm bạn thuở nhỏ — trong đó có Hokobaru-senpai — bước vào chuyến du lịch suối nước nóng Hida đầy bất ngờ.</p>
+        <div class="card-meta">
+          <span class="pill">Hoàn thành toàn tập 9 (có minh họa)</span>
+          <span class="pill">7 phần/chương</span>
+          <span class="pill">~66,703 từ</span>
+        </div>
+        <a class="card-action" href="dist/makeine-vol9.html">Đọc ngay →</a>
+      </article>
+        
+    </section>
+
+    <footer class="lib-footer">
+      Tự động biên dịch từ thư mục <code>books/</code> bằng <code>scripts/build.py</code>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("libThemeBtn");
+      let theme = localStorage.getItem("ebook_theme") === "light" ? "light" : "underdark";
+      function apply() {
+        root.setAttribute("data-theme", theme);
+        btn.textContent = theme === "light" ? "🌙 Giao diện tối" : "☀️ Giao diện sáng";
+      }
+      apply();
+      btn.addEventListener("click", () => {
+        theme = theme === "light" ? "underdark" : "light";
+        localStorage.setItem("ebook_theme", theme);
+        apply();
+      });
+    })();
+  </script>
+</body>
+</html>

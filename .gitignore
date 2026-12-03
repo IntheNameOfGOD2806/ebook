@@ -1,0 +1,11 @@
+# Raw large source books (PDF/EPUB/MOBI) — giữ lại cục bộ, tránh làm nặng Git repo
+books/*/source/*.pdf
+books/*/source/*.epub
+books/*/source/*.mobi
+
+# Python & OS temp files
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="{{LANGUAGE}}" data-theme="{{DEFAULT_THEME}}" style="--book-accent: {{ACCENT}};">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+{{INLINE_CSS}}
+  </style>
+</head>
+<body data-book-slug="{{SLUG}}" data-book-title="{{TITLE}}">
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="icon-btn" href="../index.html" title="Quay về Tủ Sách">📚 Tủ sách</a>
+      <button class="icon-btn" id="tocToggle" aria-label="Mở mục lục" title="Mục lục (M)">☰ Mục lục</button>
+      <span class="topbar-title" id="currentChapterLabel">{{TITLE}}</span>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="fontDec" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A-</button>
+      <button class="icon-btn" id="fontInc" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện đọc" title="Đổi chế độ màu">🌙 Tối</button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Mục lục sách">
+    <div class="sidebar-header">
+      <h3>Mục Lục</h3>
+      <button class="icon-btn" id="tocClose" aria-label="Đóng mục lục">✕</button>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li>
+        <a href="#cover" class="toc-link" data-target="cover">
+          <span class="toc-title">Trang Bìa</span>
+          <span class="toc-meta">Bìa</span>
+        </a>
+      </li>
+      {{TOC_ITEMS}}
+      {{GLOSSARY_TOC_ITEM}}
+    </ul>
+    <div class="sidebar-footer">
+      <strong>{{TITLE}}</strong> ({{ORIGINAL_TITLE}})<br>
+      {{SERIES}}<br>
+      {{STATUS}} · ~{{TOTAL_WORDS}} từ.
+    </div>
+  </aside>
+
+  <main class="ebook-main">
+    <section id="cover" class="book-cover">
+      <div class="cover-series">{{SERIES}}</div>
+      <h1 class="cover-title">{{TITLE_UPPER}}</h1>
+      <div class="cover-subtitle-en">{{ORIGINAL_TITLE}}{{SERIES_EN_SUFFIX}}</div>
+      <div class="cover-divider" aria-hidden="true"><span></span>✦<span></span></div>
+      <div class="cover-author">{{AUTHOR_UPPER}}</div>
+      <p class="cover-edition">{{EDITION_NOTE}}</p>
+      <a href="#{{FIRST_CHAPTER_ID}}" class="cover-cta">Bắt đầu đọc →</a>
+      {{DEDICATION_HTML}}
+    </section>
+
+    {{CHAPTER_SECTIONS}}
+
+    {{GLOSSARY_SECTION}}
+  </main>
+
+  <script>
+{{INLINE_JS}}
+  </script>
+</body>
+</html>

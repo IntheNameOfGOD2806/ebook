@@ -1,0 +1,91 @@
+{
+  "slug": "makeine-vol9",
+  "title": "Quá Nhiều Nữ Chính Thua Cuộc! — Tập 9",
+  "original_title": "Make Heroine ga Oosugiru! Vol. 9",
+  "series": "Makeine: Too Many Losing Heroines! · Tập 9",
+  "series_en": "Volume 9",
+  "author": "Takibi Amamori",
+  "language": "vi",
+  "default_theme": "light",
+  "accent": "#38bdf8",
+  "status": "Hoàn thành toàn tập 9 (có minh họa)",
+  "edition_note": "Bản dịch tiếng Việt đầy đủ (Tóm tắt, Lời Mở Đầu, Chương 1–4 &amp; Lời Kết)<br>Biên dịch và hiệu đính từ <em>Makeine Vol. 9 (Revision MTL)</em> · Tác giả: Takibi Amamori · Minh họa: Imigimuru",
+  "dedication": "",
+  "end_note": "Hết Tập 9 — Mùa hè chỉ mới vừa bắt đầu.",
+  "summary": "Bị cuốn vào kế hoạch của Mizushima Koharu nhằm thúc đẩy tình cảm với Sakurai Hiroto, Nukumizu và Yanami cùng nhóm bạn thuở nhỏ — trong đó có Hokobaru-senpai — bước vào chuyến du lịch suối nước nóng Hida đầy bất ngờ.",
+  "chapters": [
+    {
+      "id": "synopsis",
+      "file": "chapters/00-synopsis.html",
+      "label": "Tóm Tắt Nội Dung",
+      "en_label": "Synopsis",
+      "title": "Tóm Tắt Nội Dung",
+      "subtitle": "Giới thiệu Tập 9",
+      "kind": "part-intro"
+    },
+    {
+      "id": "prologue",
+      "file": "chapters/01-prologue.html",
+      "label": "Lời Mở Đầu",
+      "en_label": "Prologue",
+      "title": "Lời Mở Đầu",
+      "subtitle": "Mở màn",
+      "kind": "prologue"
+    },
+    {
+      "id": "chapter-1",
+      "file": "chapters/02-ch1.html",
+      "label": "Chương 1: Rất Vui Được Gặp, Mình Là Mizushima Koharu",
+      "en_label": "Chapter 1: Nice to Meet You, I'm Mizushima Koharu",
+      "title": "Rất Vui Được Gặp, Mình Là Mizushima Koharu",
+      "subtitle": "Chương 1",
+      "kind": "chapter"
+    },
+    {
+      "id": "chapter-2",
+      "file": "chapters/03-ch2.html",
+      "label": "Chương 2: Siro Ngọt Trên Đá Bào",
+      "en_label": "Chapter 2: Sweet Syrup on Shaved Ice",
+      "title": "Siro Ngọt Trên Đá Bào",
+      "subtitle": "Chương 2",
+      "kind": "chapter"
+    },
+    {
+      "id": "chapter-3",
+      "file": "chapters/04-ch3.html",
+      "label": "Chương 3: Đêm Bí Mật",
+      "en_label": "Chapter 3: The Secret Night",
+      "title": "Đêm Bí Mật",
+      "subtitle": "Chương 3",
+      "kind": "chapter"
+    },
+    {
+      "id": "chapter-4",
+      "file": "chapters/05-ch4.html",
+      "label": "Chương 4: Tiếng Vọng",
+      "en_label": "Chapter 4: Echoes",
+      "title": "Tiếng Vọng",
+      "subtitle": "Chương 4",
+      "kind": "chapter"
+    },
+    {
+      "id": "epilogue",
+      "file": "chapters/06-epilogue.html",
+      "label": "Lời Kết: Khởi Đầu Của Mùa Hè",
+      "en_label": "Epilogue: The Beginning of Summer",
+      "title": "Khởi Đầu Của Mùa Hè",
+      "subtitle": "Lời Kết",
+      "kind": "prologue"
+    }
+  ],
+  "glossary": [
+    { "term": "Nukumizu Kazuhiko", "desc": "Nhân vật chính, Hội trưởng Câu lạc bộ Văn học trường Trung học Tsuwabuki, nổi tiếng với sự tự trào và luôn tự nhận mình là nhân vật quần chúng." },
+    { "term": "Yanami Anna", "desc": "Thành viên Câu lạc bộ Văn học, bạn cùng lớp của Nukumizu, cô nàng ham ăn luôn tự tin vào sức hút của bản thân." },
+    { "term": "Sakurai Hiroto", "desc": "Thành viên Hội Học Sinh trường Trung học Tsuwabuki, bạn thuở nhỏ của Hokobaru Hibari và là bạn trai của Mizushima Koharu." },
+    { "term": "Mizushima Koharu", "desc": "Thành viên Hội Học Sinh trường Trung học Ayame, bạn gái của Sakurai Hiroto và cũng là người bạn thuở nhỏ trong bộ ba." },
+    { "term": "Hokobaru Hibari", "desc": "Cựu Chủ tịch Hội Học Sinh trường Trung học Tsuwabuki, đàn chị khóa trên đầy khí chất và là chị họ/bạn thuở nhỏ của Sakurai Hiroto." },
+    { "term": "Basori Tiara", "desc": "Đương kim Chủ tịch Hội Học Sinh trường Trung học Tsuwabuki, nghiêm túc nhưng dễ đỏ mặt." },
+    { "term": "Nukumizu Kaju", "desc": "Em gái của Nukumizu Kazuhiko, cực kỳ đảm đang và luôn hết mực quan tâm tới anh trai." },
+    { "term": "Komari Chika & Yakishio Lemon & Shiratama Riko", "desc": "Các thành viên nữ đầy cá tính của Câu lạc bộ Văn học trường Tsuwabuki." }
+  ]
+}

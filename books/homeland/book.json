@@ -1,0 +1,93 @@
+{
+  "slug": "homeland",
+  "title": "Quê Hương",
+  "original_title": "Homeland",
+  "series": "Huyền Thoại Drizzt · Quyển I",
+  "series_en": "The Dark Elf Trilogy · Book I",
+  "author": "R.A. Salvatore",
+  "language": "vi",
+  "default_theme": "underdark",
+  "accent": "#a78bfa",
+  "status": "Đang dịch · Hoàn thành Phần Một",
+  "edition_note": "Bản dịch tiếng Việt · <strong>Phần Một</strong> (Lời Mở Đầu &amp; Chương 1 – Chương 5)<br>Biên soạn từ ấn bản <em>Homeland</em> (Wizards of the Coast / Forgotten Realms)",
+  "dedication": "Tặng người bạn thân nhất của tôi, anh trai tôi, Gary.",
+  "end_note": "Hết Phần Một — Các phần tiếp theo sẽ được dịch và cập nhật sau",
+  "summary": "Câu chuyện khởi nguồn của Drizzt Do'Urden tại Menzoberranzan — thành phố ngầm tàn khốc của tộc Tiên Hắc Ám drow trong thế giới Underdark.",
+  "chapters": [
+    {
+      "id": "prologue",
+      "file": "chapters/part-1/00-prologue.html",
+      "label": "Lời Mở Đầu",
+      "en_label": "Prologue",
+      "title": "Lời Mở Đầu",
+      "subtitle": "Underdark — Thế Giới Dưới Lòng Đất",
+      "kind": "prologue"
+    },
+    {
+      "id": "part-1",
+      "file": "chapters/part-1/01-part1-intro.html",
+      "label": "Phần Một — Địa Vị",
+      "en_label": "Part One",
+      "title": "Phần Một",
+      "subtitle": "Nhật ký của Drizzt Do'Urden",
+      "kind": "part-intro"
+    },
+    {
+      "id": "chapter-1",
+      "file": "chapters/part-1/02-ch1-menzoberranzan.html",
+      "label": "Chương 1: Menzoberranzan",
+      "en_label": "Chapter 1: Menzoberranzan",
+      "title": "Menzoberranzan",
+      "subtitle": "Chương 1",
+      "kind": "chapter"
+    },
+    {
+      "id": "chapter-2",
+      "file": "chapters/part-1/03-ch2-fall-of-house-devir.html",
+      "label": "Chương 2: Sự Sụp Đổ Của Gia Tộc DeVir",
+      "en_label": "Chapter 2: The Fall of House DeVir",
+      "title": "Sự Sụp Đổ Của Gia Tộc DeVir",
+      "subtitle": "Chương 2",
+      "kind": "chapter"
+    },
+    {
+      "id": "chapter-3",
+      "file": "chapters/part-1/04-ch3-eyes-of-a-child.html",
+      "label": "Chương 3: Đôi Mắt Trẻ Thơ",
+      "en_label": "Chapter 3: The Eyes of a Child",
+      "title": "Đôi Mắt Trẻ Thơ",
+      "subtitle": "Chương 3",
+      "kind": "chapter"
+    },
+    {
+      "id": "chapter-4",
+      "file": "chapters/part-1/05-ch4-the-first-house.html",
+      "label": "Chương 4: Đệ Nhất Gia Tộc",
+      "en_label": "Chapter 4: The First House",
+      "title": "Đệ Nhất Gia Tộc",
+      "subtitle": "Chương 4",
+      "kind": "chapter"
+    },
+    {
+      "id": "chapter-5",
+      "file": "chapters/part-1/06-ch5-weaning.html",
+      "label": "Chương 5: Rời Vòng Tay",
+      "en_label": "Chapter 5: Weaning",
+      "title": "Rời Vòng Tay",
+      "subtitle": "Chương 5",
+      "kind": "chapter"
+    }
+  ],
+  "glossary": [
+    { "term": "Underdark", "desc": "Thế giới ngầm khổng lồ nằm sâu bên dưới bề mặt Forgotten Realms." },
+    { "term": "Menzoberranzan", "desc": "Thành phố của tộc Tiên Hắc Ám drow, nơi sinh ra Drizzt Do'Urden." },
+    { "term": "Lolth (Nữ Hoàng Nhện)", "desc": "Nữ thần hỗn mang tối cao mà xã hội mẫu hệ drow tôn thờ." },
+    { "term": "Narbondel", "desc": "Trụ đá khổng lồ giữa thành phố, được Đại Pháp Sư truyền nhiệt mỗi chu kỳ để đo thời gian." },
+    { "term": "Mẫu Tộc Trưởng Malice", "desc": "Người đứng đầu Gia tộc Do'Urden (Gia tộc thứ Mười, sau thăng lên thứ Chín)." },
+    { "term": "Zaknafein (Zak)", "desc": "Bậc Thầy Vũ Khí huyền thoại của Gia tộc Do'Urden, cha ruột của Drizzt." },
+    { "term": "Briza, Vierna, Maya", "desc": "Ba người chị gái tư tế của Drizzt tại Gia tộc Do'Urden." },
+    { "term": "Nalfein & Dinin", "desc": "Trưởng Nam và Nhị Nam của Gia tộc Do'Urden." },
+    { "term": "Piwafwi", "desc": "Áo choàng ma thuật của tộc drow giúp ẩn giấu nhiệt độ cơ thể trước thị giác hồng ngoại." },
+    { "term": "Yochlol", "desc": "Thị Nữ quỷ dữ của Nữ Hoàng Nhện Lolth, thường hiện thân theo triệu hồi của các Đại Tư Tế." }
+  ]
+}

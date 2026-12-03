@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="underdark" style="--book-accent: #a78bfa;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quê Hương (Homeland) | R.A. Salvatore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --font-body: "Lora", "Georgia", "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-size: 19px;
+  --line-height: 1.85;
+  --content-width: 720px;
+  --sidebar-width: 300px;
+  --topbar-height: 56px;
+}
+
+[data-theme="underdark"] {
+  --bg: #0d0c14;
+  --bg-elevated: #161423;
+  --bg-panel: #13111f;
+  --text: #ddd8e8;
+  --text-muted: #988fad;
+  --heading: #f2ecff;
+  --accent: var(--book-accent, #a78bfa);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --border: color-mix(in srgb, var(--accent) 18%, transparent);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --journal-bg: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+[data-theme="sepia"] {
+  --bg: #f4ede0;
+  --bg-elevated: #ebe1cf;
+  --bg-panel: #efe6d5;
+  --text: #2c231a;
+  --text-muted: #6e5d4b;
+  --heading: #1e140c;
+  --accent: #6d3b7d;
+  --accent-soft: rgba(109, 59, 125, 0.10);
+  --border: rgba(94, 73, 52, 0.18);
+  --shadow: 0 8px 30px rgba(44, 35, 26, 0.12);
+  --journal-bg: rgba(109, 59, 125, 0.05);
+}
+
+[data-theme="light"] {
+  --bg: #fbfbfd;
+  --bg-elevated: #f1f0f6;
+  --bg-panel: #ffffff;
+  --text: #23222b;
+  --text-muted: #666375;
+  --heading: #12101a;
+  --accent: #5e3b94;
+  --accent-soft: rgba(94, 59, 148, 0.10);
+  --border: rgba(35, 34, 43, 0.12);
+  --shadow: 0 8px 30px rgba(18, 16, 26, 0.08);
+  --journal-bg: rgba(94, 59, 148, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reading progress bar */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 120;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7c3aed, var(--accent), #c4b5fd);
+  transition: width 0.08s linear;
+}
+
+/* Top Bar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-height);
+  background: color-mix(in srgb, var(--bg-panel) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  z-index: 100;
+  font-family: var(--font-ui);
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 38vw;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.icon-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sidebar TOC */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 105;
+}
+.sidebar-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  max-width: 86vw;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  transform: translateX(-100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  font-family: var(--font-ui);
+}
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+.toc-list li {
+  margin-bottom: 4px;
+}
+.toc-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.4;
+  transition: background 0.15s, color 0.15s;
+}
+.toc-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.toc-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.toc-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Main Container */
+.ebook-main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: calc(var(--topbar-height) + 40px) 24px 120px;
+}
+
+/* Book Cover */
+.book-cover {
+  text-align: center;
+  padding: 56px 28px 60px;
+  margin-bottom: 72px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top, var(--accent-soft), transparent 65%),
+    var(--bg-elevated);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.cover-series {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 0 8px;
+  color: var(--heading);
+  letter-spacing: 0.03em;
+}
+.cover-subtitle-en {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+.cover-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 24px auto;
+  color: var(--accent);
+  font-size: 12px;
+}
+.cover-divider span {
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: var(--border);
+}
+.cover-author {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--heading);
+  margin-bottom: 14px;
+}
+.cover-edition {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto 28px;
+  line-height: 1.65;
+}
+.cover-cta {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  padding: 11px 26px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cover-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.5);
+}
+.dedication {
+  margin-top: 32px;
+  font-style: italic;
+  font-size: 0.92em;
+  color: var(--text-muted);
+}
+
+/* Chapters */
+.ebook-section {
+  padding-top: 48px;
+  margin-bottom: 84px;
+  scroll-margin-top: calc(var(--topbar-height) + 16px);
+}
+
+.chapter-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+.chapter-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  color: var(--heading);
+}
+.chapter-original {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.chapter-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 10px;
+}
+.chapter-ornament span {
+  width: 56px;
+  height: 1px;
+  background: var(--border);
+}
+
+.chapter-body p {
+  margin: 0 0 1.15em;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.kind-prologue .chapter-body > p:first-of-type::first-letter,
+.kind-chapter .chapter-body > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  font-weight: 700;
+  float: left;
+  line-height: 0.85;
+  padding: 4px 10px 0 0;
+  color: var(--accent);
+}
+
+.kind-part-intro .chapter-body {
+  background: var(--journal-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 28px 30px;
+}
+.journal-signature {
+  text-align: right !important;
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--accent);
+  margin-top: 1.4em !important;
+  margin-bottom: 0 !important;
+}
+
+hr.scene-break {
+  border: 0;
+  text-align: center;
+  margin: 2.2em 0;
+  height: auto;
+  overflow: visible;
+}
+hr.scene-break::before {
+  content: "✦   ✦   ✦";
+  color: var(--accent);
+  font-size: 0.78em;
+  letter-spacing: 0.35em;
+  opacity: 0.8;
+}
+
+/* Light Novel Illustrations */
+figure.ln-illustration {
+  margin: 2.2em auto;
+  text-align: center;
+}
+figure.ln-illustration img {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: inline-block;
+}
+
+.chapter-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  text-decoration: none;
+  color: var(--accent);
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  transition: border-color 0.2s, background 0.2s;
+}
+.nav-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.nav-end {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 13px;
+}
+
+.glossary-box {
+  margin-top: 64px;
+  padding: 28px 30px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.glossary-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin: 0 0 16px;
+  color: var(--heading);
+}
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 24px;
+}
+.glossary-item strong {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .ebook-main {
+    padding: calc(var(--topbar-height) + 24px) 16px 88px;
+  }
+  .book-cover {
+    padding: 36px 18px 40px;
+  }
+  .kind-part-intro .chapter-body {
+    padding: 20px 18px;
+  }
+  .topbar-title {
+    display: none;
+  }
+  .chapter-body p {
+    text-align: left;
+  }
+}
+
+@media print {
+  .topbar, .sidebar, .sidebar-backdrop, .progress-track, .chapter-footer-nav {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 12pt;
+  }
+  .ebook-main {
+    padding: 0;
+    max-width: none;
+  }
+}
+
+  </style>
+</head>
+<body data-book-slug="homeland" data-book-title="Quê Hương">
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="icon-btn" href="../index.html" title="Quay về Tủ Sách">📚 Tủ sách</a>
+      <button class="icon-btn" id="tocToggle" aria-label="Mở mục lục" title="Mục lục (M)">☰ Mục lục</button>
+      <span class="topbar-title" id="currentChapterLabel">Quê Hương</span>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="fontDec" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A-</button>
+      <button class="icon-btn" id="fontInc" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện đọc" title="Đổi chế độ màu">🌙 Tối</button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Mục lục sách">
+    <div class="sidebar-header">
+      <h3>Mục Lục</h3>
+      <button class="icon-btn" id="tocClose" aria-label="Đóng mục lục">✕</button>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li>
+        <a href="#cover" class="toc-link" data-target="cover">
+          <span class="toc-title">Trang Bìa</span>
+          <span class="toc-meta">Bìa</span>
+        </a>
+      </li>
+      <li>
+              <a href="#prologue" class="toc-link" data-target="prologue">
+                <span class="toc-title">Lời Mở Đầu</span>
+                <span class="toc-meta">4 phút</span>
+              </a>
+            </li>
+<li>
+              <a href="#part-1" class="toc-link" data-target="part-1">
+                <span class="toc-title">Phần Một — Địa Vị</span>
+                <span class="toc-meta">2 phút</span>
+              </a>
+            </li>
+<li>
+              <a href="#chapter-1" class="toc-link" data-target="chapter-1">
+                <span class="toc-title">Chương 1: Menzoberranzan</span>
+                <span class="toc-meta">31 phút</span>
+              </a>
+            </li>
+<li>
+              <a href="#chapter-2" class="toc-link" data-target="chapter-2">
+                <span class="toc-title">Chương 2: Sự Sụp Đổ Của Gia Tộc DeVir</span>
+                <span class="toc-meta">28 phút</span>
+              </a>
+            </li>
+<li>
+              <a href="#chapter-3" class="toc-link" data-target="chapter-3">
+                <span class="toc-title">Chương 3: Đôi Mắt Trẻ Thơ</span>
+                <span class="toc-meta">26 phút</span>
+              </a>
+            </li>
+<li>
+              <a href="#chapter-4" class="toc-link" data-target="chapter-4">
+                <span class="toc-title">Chương 4: Đệ Nhất Gia Tộc</span>
+                <span class="toc-meta">18 phút</span>
+              </a>
+            </li>
+<li>
+              <a href="#chapter-5" class="toc-link" data-target="chapter-5">
+                <span class="toc-title">Chương 5: Rời Vòng Tay</span>
+                <span class="toc-meta">11 phút</span>
+              </a>
+            </li>
+      <li>
+        <a href="#glossary" class="toc-link" data-target="glossary">
+          <span class="toc-title">Phụ Lục: Thuật Ngữ &amp; Nhân Vật</span>
+          <span class="toc-meta">Tra cứu</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <strong>Quê Hương</strong> (Homeland)<br>
+      Huyền Thoại Drizzt · Quyển I<br>
+      Đang dịch · Hoàn thành Phần Một · ~26,455 từ.
+    </div>
+  </aside>
+
+  <main class="ebook-main">
+    <section id="cover" class="book-cover">
+      <div class="cover-series">Huyền Thoại Drizzt · Quyển I</div>
+      <h1 class="cover-title">QUÊ HƯƠNG</h1>
+      <div class="cover-subtitle-en">Homeland — The Dark Elf Trilogy · Book I</div>
+      <div class="cover-divider" aria-hidden="true"><span></span>✦<span></span></div>
+      <div class="cover-author">R.A. SALVATORE</div>
+      <p class="cover-edition">Bản dịch tiếng Việt · <strong>Phần Một</strong> (Lời Mở Đầu &amp; Chương 1 – Chương 5)<br>Biên soạn từ ấn bản <em>Homeland</em> (Wizards of the Coast / Forgotten Realms)</p>
+      <a href="#prologue" class="cover-cta">Bắt đầu đọc →</a>
+      <p class="dedication">Tặng người bạn thân nhất của tôi, anh trai tôi, Gary.</p>
+    </section>
+
+    
+      <article id="prologue" class="ebook-section kind-prologue" data-title="Lời Mở Đầu">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">Underdark — Thế Giới Dưới Lòng Đất</div>
+          <h2 class="chapter-title">Lời Mở Đầu</h2>
+          <div class="chapter-original">Prologue · ~4 phút đọc</div>
+          <div class="chapter-ornament" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+        <div class="chapter-body">
+          <p>Chưa một lần nào ánh sao tô điểm cho vùng đất này bằng thứ ánh sáng huyền bí lấp lánh của thi nhân, và mặt trời cũng chẳng bao giờ gửi xuống nơi đây những tia nắng ấm áp mang theo sự sống. Đây là Underdark, thế giới bí mật nằm sâu bên dưới bề mặt náo nhiệt của Forgotten Realms, nơi bầu trời là một vòm đá vô tình và những bức tường chỉ phơi bày sắc xám nhạt nhẽo của tử thần dưới ánh đuốc của những kẻ mặt đất dại dột lỡ bước lạc vào. Đây không phải thế giới của chúng, không phải thế giới của ánh sáng. Phần lớn những kẻ đặt chân tới đây mà không được mời đều không bao giờ quay trở về.</p>
+
+<p>Còn những kẻ may mắn thoát được về với sự an toàn của mái nhà trên mặt đất thì cũng không còn như xưa nữa. Đôi mắt chúng đã chứng kiến bóng tối và sự u ám, chứng kiến định mệnh diệt vong không thể tránh khỏi của Underdark.</p>
+
+<p>Những hành lang tối tăm uốn lượn khắp vương quốc bóng đêm theo muôn vàn lối ngoặt quanh co, nối liền những hang động lớn nhỏ với vòm trần lúc cao vút lúc thấp tè. Những khối đá nhọn hoắt như răng nanh của một con rồng đang say ngủ lừ lừ rình rập từ trên cao trong mối đe dọa câm lặng, hoặc trồi lên chắn ngang đường những kẻ xâm nhập.</p>
+
+<p>Nơi đây ngự trị một sự tĩnh lặng sâu thẳm đầy điềm gở, thứ im ắng thu mình của một con thú săn mồi đang rình rập. Quá thường xuyên, âm thanh duy nhất — lời nhắc nhở duy nhất cho những lữ khách trong Underdark rằng họ vẫn chưa hoàn toàn mất đi thính giác — chỉ là tiếng nước nhỏ giọt vọng lại từ xa xăm, đập đều như nhịp tim của một quái vật, trượt qua những phiến đá im lìm rồi rơi xuống các hồ nước sâu lạnh buốt. Điều gì ẩn giấu bên dưới mặt hồ đen tuyền phẳng lặng như mã não kia, người ta chỉ có thể phỏng đoán. Bí mật nào đang chờ đợi kẻ dũng cảm, nỗi kinh hoàng nào đang chực chờ kẻ ngu xuẩn, chỉ trí tưởng tượng mới có thể hé lộ — cho đến khi sự tĩnh lặng ấy bị phá vỡ.</p>
+
+<p>Đây là Underdark.</p>
+
+<hr class="scene-break">
+
+<p>Vẫn có những ốc đảo của sự sống tồn tại nơi đây, những thành phố rộng lớn chẳng kém gì nhiều đô thị trên mặt đất. Sau bất kỳ khúc quanh nào trong vô vàn ngã rẽ của lớp đá xám, một lữ khách có thể bất ngờ lạc vào vành đai của một thành phố như thế, một sự tương phản sắc lạnh với vẻ trống rỗng của các đường hầm. Thế nhưng những nơi này tuyệt nhiên không phải chốn dung thân; chỉ những lữ khách ngu ngốc mới dám nghĩ vậy. Chúng là sào huyệt của những giống loài tà ác nhất khắp Cõi Giới, khét tiếng nhất là người lùn xám duergar, lũ kuo-toa, và tộc drow.</p>
+
+<p>Trong một hang động rộng hai dặm và cao một nghìn bộ như thế, Menzoberranzan sừng sững hiện ra, một tượng đài cho vẻ duyên dáng siêu thực — và sau cùng là chết chóc — mang đậm dấu ấn của tộc Tiên Hắc Ám drow. Xét theo tiêu chuẩn của người drow, Menzoberranzan không phải là một thành phố lớn; chỉ có hai vạn Tiên Hắc Ám sinh sống tại đó. Ở nơi mà thuở xa xưa từng chỉ là một hang động hoang sơ đầy nhũ đá và măng đá thô ráp, nay đứng sừng sững cả một tuyệt tác nghệ thuật, hết dãy lâu đài chạm trổ này đến dãy lâu đài khác rung ngân trong thứ ánh sáng ma thuật êm dịu. Thành phố là sự hoàn mỹ của hình khối, nơi không một tảng đá nào còn giữ lại dáng vẻ tự nhiên thuở ban đầu. Tuy nhiên, cảm giác trật tự và kiểm soát ấy chỉ là một lớp mặt nạ tàn nhẫn, một sự lừa dối che giấu hỗn mang và đồi bại đang thống trị trái tim của lũ Tiên Hắc Ám. Giống như những thành phố của mình, chúng là một giống loài xinh đẹp, mảnh mai và thanh tú, với những đường nét sắc sảo đầy ám ảnh.</p>
+
+<p>Ấy vậy mà tộc drow lại là những kẻ thống trị của thế giới vô pháp này, là những kẻ chết chóc nhất trong số những kẻ chết chóc, khiến mọi giống loài khác đều phải thận trọng dè chừng mỗi khi chúng đi qua. Bản thân cái đẹp cũng phải tái nhợt trước mũi kiếm của một tên Tiên Hắc Ám. Tộc drow là những kẻ sống sót, và đây là Underdark, thung lũng của cái chết — vùng đất của những cơn ác mộng không tên.</p>
+        </div>
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+          <span></span>
+          <a class="nav-btn nav-next" href="#part-1">Phần Một — Địa Vị →</a>
+        </nav>
+      </article>
+        
+
+      <article id="part-1" class="ebook-section kind-part-intro" data-title="Phần Một — Địa Vị">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">Nhật ký của Drizzt Do&#x27;Urden</div>
+          <h2 class="chapter-title">Phần Một</h2>
+          <div class="chapter-original">Part One · ~2 phút đọc</div>
+          <div class="chapter-ornament" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+        <div class="chapter-body">
+          <p><em>Địa vị: Trong toàn bộ thế giới của tộc drow, không có từ nào quan trọng hơn thế. Đó là tiếng gọi của tôn giáo của họ — của chúng ta — là lực kéo không ngừng nghỉ của những sợi dây lòng luôn khao khát. Tham vọng lấn át cả lý trí, và lòng trắc ẩn bị vứt bỏ không thương tiếc trước mặt nó, tất cả đều nhân danh Lolth, Nữ Hoàng Nhện.</em></p>
+
+<p><em>Con đường leo lên quyền lực trong xã hội drow chỉ là một quá trình ám sát đơn giản. Nữ Hoàng Nhện là vị thần của hỗn mang, và bà ta cùng các Đại Tư Tế của mình — những kẻ cai trị thực sự của thế giới drow — chẳng hề có ác cảm với những cá nhân đầy tham vọng tay lăm lăm dao găm tẩm độc.</em></p>
+
+<p><em>Tất nhiên, vẫn có những quy tắc ứng xử; xã hội nào mà chẳng phải phô trương những thứ đó. Công khai giết người hay phát động chiến tranh sẽ chuốc lấy cái vỏ bọc công lý, và những hình phạt được thi hành nhân danh công lý drow thì vô cùng tàn khốc. Thế nhưng, đâm một nhát dao vào lưng đối thủ giữa cảnh hỗn loạn của một trận chiến lớn hoặc trong bóng tối yên ắng của một con hẻm nhỏ lại hoàn toàn được chấp nhận — thậm chí còn được tán dương. Điều tra không phải là sở trường của công lý drow. Chẳng ai đủ quan tâm để mà bận tâm.</em></p>
+
+<p><em>Địa vị là con đường của Lolth, là tham vọng mà bà ta ban xuống để thúc đẩy hỗn mang, để giữ những “đứa con” drow của mình mãi đi trên con đường tự giam cầm đã định sẵn. Những đứa con ư? Đúng hơn là những quân cờ, những con búp bê nhảy múa cho Nữ Hoàng Nhện tiêu khiển, những con rối bị giật dây trên những sợi tơ vô hình mà bất khả xâm phạm của mạng nhện bà ta. Tất cả đều leo lên những chiếc thang của Nữ Hoàng Nhện; tất cả đều đi săn để làm vừa lòng bà ta; và tất cả rồi cũng gục ngã trước những kẻ đi săn khác đang tìm cách làm vừa lòng bà ta.</em></p>
+
+<p><em>Địa vị là nghịch lý của thế giới đồng loại tôi, là giới hạn sức mạnh của chúng tôi nằm ngay trong chính cơn khát quyền lực. Nó đạt được bằng sự phản bội và lại mời gọi sự phản bội chống lại chính kẻ giành được nó. Những kẻ quyền lực nhất ở Menzoberranzan dành cả đời để ngoái nhìn qua vai, đề phòng những lưỡi dao găm tìm đến sau lưng mình. Cái chết của họ thường lại ập tới từ phía trước.</em></p>
+
+<p class="journal-signature">— Drizzt Do'Urden</p>
+        </div>
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+          <a class="nav-btn nav-prev" href="#prologue">← Lời Mở Đầu</a>
+          <a class="nav-btn nav-next" href="#chapter-1">Chương 1: Menzoberranzan →</a>
+        </nav>
+      </article>
+        
+
+      <article id="chapter-1" class="ebook-section kind-chapter" data-title="Chương 1: Menzoberranzan">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">Chương 1</div>
+          <h2 class="chapter-title">Menzoberranzan</h2>
+          <div class="chapter-original">Chapter 1: Menzoberranzan · ~31 phút đọc</div>
+          <div class="chapter-ornament" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+        <div class="chapter-body">
+          <p>Đối với một kẻ sống trên mặt đất, hắn có thể lướt qua ngay trước mũi, chỉ cách một bước chân, mà chẳng hề bị phát hiện. Những bước chân êm ái của con thằn lằn cưỡi quá nhẹ để phát ra âm thanh, còn bộ giáp lưới mềm dẻo, chế tác hoàn hảo mà cả kỵ sĩ lẫn thú cưỡi đều mang trên mình lại uốn lượn và xếp nếp theo từng cử động tự nhiên như thể mọc ra từ chính lớp da thịt của họ.</p>
+<p>Con thằn lằn của Dinin sải bước nhanh nhẹn mà nhẹ bẫng, lướt qua nền đá lởm chởm, bò ngược lên vách hang, thậm chí băng ngang cả trần đường hầm dài hun hút. Những con thằn lằn dưới lòng đất, với bàn chân ba ngón mềm mại đầy chất dính, là loài thú cưỡi được ưa chuộng chính nhờ khả năng leo trèo trên đá dễ dàng chẳng khác gì loài nhện. Trên thế giới mặt đất chan hòa ánh sáng, đi qua nền đá cứng sẽ chẳng để lại dấu vết tố cáo nào, nhưng hầu hết mọi sinh vật của Underdark đều sở hữu thị giác hồng ngoại—khả năng nhìn thấy trong phổ nhiệt. Mỗi bước chân đều để lại tàn dư hơi ấm, thứ có thể dễ dàng bị lần theo nếu đi theo một lộ trình dễ đoán dọc theo sàn hành lang.</p>
+<p>Dinin kẹp chặt đùi vào yên khi con thằn lằn nặng nề bò dọc theo một đoạn trần hầm, rồi bật nhảy xoắn mình đáp xuống một điểm xa hơn trên vách đá. Dinin không muốn bị bất kỳ ai lần dấu.</p>
+<p>Hắn không có ngọn đèn nào dẫn lối, nhưng hắn cũng chẳng cần. Hắn là một Tiên Hắc Ám, một drow, người anh em da đen tuyền của những tộc người rừng xanh vẫn nhảy múa dưới ánh sao trên mặt đất. Dưới đôi mắt siêu việt của Dinin—đôi mắt có thể chuyển hóa những biến thiên nhiệt độ tinh vi nhất thành hình ảnh sống động và rực rỡ—Underdark tuyệt nhiên không phải một chốn tối tăm không ánh sáng. Đủ mọi sắc màu trải dài khắp quang phổ cuộn xoáy trước mắt hắn trên vách đá và nền hầm, được sưởi ấm bởi một khe nứt hay dòng suối nóng nào đó ở tận đằng xa. Hơi ấm của những sinh vật sống là rõ nét hơn cả, cho phép gã Tiên Hắc Ám quan sát kẻ thù từng chi tiết tinh vi hệt như bất kỳ cư dân mặt đất nào nhìn ngắm dưới ánh ban ngày rực rỡ.</p>
+<p>Thường thì Dinin sẽ chẳng bao giờ rời khỏi thành phố một mình; thế giới của Underdark quá đỗi hiểm nguy cho những chuyến độc hành, ngay cả với một Tiên Hắc Ám. Nhưng hôm nay thì khác. Dinin phải chắc chắn rằng không một cặp mắt drow thù địch nào phát hiện ra hành trình của hắn.</p>
+<p>Một quầng sáng ma thuật xanh dịu hắt ra từ phía sau mái vòm chạm khắc báo cho gã drow biết hắn đã tới gần lối vào thành phố, và hắn liền kìm chậm nhịp bước của con thằn lằn lại. Rất ít kẻ sử dụng đường hầm hẹp này—nơi mở thẳng ra Tier Breche, khu vực phía bắc của Menzoberranzan dành riêng cho Học Viện—và ngoài các nữ giáo sư cùng các bậc thầy giảng dạy tại Học Viện, chẳng ai có thể đi qua đây mà không khơi dậy sự nghi ngờ.</p>
+<p>Dinin luôn cảm thấy căng thẳng mỗi khi đặt chân tới điểm này. Trong hàng trăm đường hầm tỏa ra từ đại động chính của Menzoberranzan, nơi đây được canh phòng nghiêm ngặt nhất. Phía sau mái vòm, hai pho tượng nhện khổng lồ án ngữ trong tư thế phòng thủ im lìm. Nếu một kẻ thù bước qua, hai con nhện đá sẽ bừng tỉnh sống dậy tấn công, và hồi chuông báo động sẽ vang vọng khắp Học Viện.</p>
+<p>Dinin xuống ngựa, để con thằn lằn bám thoải mái trên vách đá ngang tầm ngực mình. Hắn luồn tay dưới cổ chiếc áo choàng piwafwi—tấm áo choàng ma thuật che giấu hình bóng—và rút ra chiếc túi đeo cổ. Từ bên trong, Dinin lấy ra gia huy của Gia tộc Do'Urden: hình một con nhện vung đủ loại vũ khí trên cả tám chân, khắc nổi hai chữ cái "DN", viết tắt của Daermon N'a'shezbaernon, tên gọi cổ xưa và trang trọng của Gia tộc Do'Urden.</p>
+<p>"Ngươi hãy đợi ta quay lại," Dinin thì thầm với con thằn lằn khi khua tấm gia huy trước mặt nó. Cũng như mọi gia tộc drow khác, gia huy của Gia tộc Do'Urden mang trong mình nhiều bùa chú ma lực, một trong số đó ban cho các thành viên gia tộc quyền kiểm soát tuyệt đối đối với thú nuôi trong nhà. Con thằn lằn sẽ tuân lệnh không chút sai sót, giữ nguyên vị trí như thể mọc rễ vào vách đá, ngay cả khi một con chuột hang—món khoái khẩu của nó—có nằm ngủ ngon lành cách mõm nó chỉ vài bước chân.</p>
+<p>Dinin hít một hơi thật sâu rồi thận trọng bước tới dưới mái vòm. Hắn có thể thấy hai con nhện đang nhìn chằm chằm đầy ác ý từ độ cao mười lăm bộ xuống mình. Hắn là một drow của thành phố chứ không phải kẻ thù, và có thể ung dung đi qua bất kỳ đường hầm nào khác, nhưng Học Viện là một chốn khó lường; Dinin từng nghe đồn rằng lũ nhện đá thường từ chối lối vào—một cách tàn bạo—ngay cả với những drow không được mời.</p>
+<p>Hắn không thể để nỗi sợ hãi và những giả định làm chậm bước, Dinin tự nhủ. Công chuyện của hắn mang tầm quan trọng tối thượng đối với kế hoạch tác chiến của gia tộc. Nhìn thẳng về phía trước, tránh ánh mắt của hai con nhện cao lừng lững, hắn sải bước đi qua giữa chúng và đặt chân lên nền đá của Tier Breche.</p>
+<p>Hắn nép sang một bên và dừng lại, trước hết để chắc chắn không có ai lẩn khuất gần đó, và cũng để chiêm ngưỡng khung cảnh bao la của Menzoberranzan. Chưa từng có ai, dù là drow hay chủng tộc nào khác, đứng nhìn từ vị trí này mà không dâng lên cảm giác choáng ngợp trước thành phố của người drow. Tier Breche là điểm cao nhất trên nền đại động rộng hai dặm, mở ra tầm nhìn toàn cảnh xuống phần còn lại của Menzoberranzan. Góc hốc của Học Viện khá hẹp, chỉ chứa ba công trình hợp thành ngôi trường của người drow: Arach-Tinilith, ngôi trường hình con nhện của Lolth; Sorcere, tòa tháp pháp thuật uốn lượn duyên dáng với vô số chóp nhọn; và Melee-Magthere, công trình hình kim tự tháp có phần giản dị nơi các chiến binh nam học lấy nghề cầm kiếm.</p>
+<p>Vượt ra ngoài Tier Breche, xuyên qua những cột măng đá chạm trổ công phu đánh dấu lối vào Học Viện, nền đại động đột ngột đổ dốc xuống và trải rộng ra, vươn xa quá tầm mắt của Dinin về cả hai phía và sâu hun hút hơn cả những gì đôi mắt sắc bén của hắn có thể thu trọn. Sắc màu của Menzoberranzan hiện lên thành ba tầng lớp trước đôi mắt nhạy cảm của người drow. Những dải nhiệt tỏa ra từ vô số khe nứt và suối nước nóng cuộn xoáy khắp toàn bộ đại động. Sắc tím và đỏ, vàng rực và lam dịu đan xen hòa quyện, bò dọc lên những vách đá và gò măng đá, hoặc tách ra thành những đường cắt sắc lẹm trên nền đá xám mờ. Thu hẹp hơn những dải màu tự nhiên trải rộng trong phổ hồng ngoại ấy là những vùng tập trung ma lực đậm đặc, giống như hai pho tượng nhện mà Dinin vừa bước qua, gần như rực sáng bởi nguồn năng lượng ẩn chứa. Cuối cùng là ánh sáng thực thụ của thành phố—lửa tiên và những bức điêu khắc được thắp sáng trên các dinh thự gia tộc. Người drow vô cùng tự hào về vẻ đẹp kiến trúc của mình, và những cột trụ chạm khắc tinh xảo hay những tượng quái thú hoàn mỹ hầu như luôn được viền sáng bằng thứ ánh sáng ma thuật vĩnh cửu.</p>
+<p>Ngay cả từ khoảng cách này, Dinin vẫn có thể nhận ra Gia tộc Baenre, Đệ Nhất Gia Tộc của Menzoberranzan. Dinh thự của họ bao trọn hai mươi cột măng đá và gấp rưỡi chừng ấy những khối thạch nhũ khổng lồ. Gia tộc Baenre đã tồn tại suốt năm nghìn năm, kể từ ngày thành lập Menzoberranzan, và trong suốt quãng thời gian ấy, công cuộc trau chuốt nghệ thuật cho dinh thự chưa bao giờ ngừng nghỉ. Hầu như từng tấc một của công trình đồ sộ ấy đều rực sáng trong ánh lửa tiên, xanh lam ở các tháp canh vòng ngoài và tím rực ở mái vòm trung tâm khổng lồ.</p>
+<p>Ánh sáng sắc gắt của nến—thứ xa lạ với Underdark—lấp ló qua vài ô cửa sổ của những dinh thự phía xa. Chỉ có các tư tế hay pháp sư mới thắp lửa, Dinin biết rõ, như một nỗi bất tiện bắt buộc trong thế giới của cuộn giấy da và thư tịch.</p>
+<p>Đây chính là Menzoberranzan, thành phố của người drow. Hai vạn Tiên Hắc Ám sinh sống tại đây, hai vạn binh sĩ trong đạo quân của cái ác.</p>
+<p>Một nụ cười hiểm độc vẽ ngang đôi môi mỏng của Dinin khi hắn nghĩ đến những kẻ trong số hai vạn binh sĩ ấy sẽ phải ngã xuống trong đêm nay.</p>
+<p>Dinin chăm chú nhìn Narbondel, cột đá trung tâm khổng lồ đóng vai trò như chiếc đồng hồ của Menzoberranzan. Narbondel là cách duy nhất để người drow đánh dấu sự trôi chảy của thời gian trong một thế giới vốn chẳng hề biết đến ngày đêm hay bốn mùa. Vào cuối mỗi ngày, vị Đại Pháp Sư được thành phố bổ nhiệm sẽ phóng ngọn lửa ma thuật của mình vào chân cột đá. Ở đó, bùa chú lưu lại suốt một chu kỳ—tương đương một ngày trọn vẹn trên mặt đất—và dần dần lan tỏa hơi ấm ngược lên thân cột Narbondel cho đến khi toàn bộ cột đá rực đỏ trong phổ hồng ngoại. Lúc này, cột đá hoàn toàn tối đen, đã nguội lạnh kể từ khi ngọn lửa ma lực tàn lụi. Vị pháp sư hẳn ngay lúc này đang đứng dưới chân cột, Dinin suy đoán, sẵn sàng khởi đầu một chu kỳ mới.</p>
+<p>Đã là nửa đêm, thời khắc đã định.</p>
+<p>Dinin rời xa hai pho tượng nhện cùng cửa hầm, lén lút men theo rìa Tier Breche, tìm kiếm những "bóng râm" của các dải nhiệt trên vách đá—thứ sẽ che giấu hiệu quả đường nét rõ rệt từ thân nhiệt của chính hắn. Cuối cùng, hắn tới được Sorcere, trường pháp thuật, và lẻn vào con hẻm hẹp nằm giữa chân tháp uốn cong và bức tường ngoài của Tier Breche.</p>
+<p>"Học trò hay bậc thầy?" giọng thì thầm đúng như dự liệu vang lên.</p>
+<p>"Chỉ có bậc thầy mới được phép đi ra ngoài dinh thự ở Tier Breche vào lúc tử hắc của Narbondel," Dinin đáp lời.</p>
+<p>Một bóng người khoác áo choàng dày bước vòng qua khúc cong của tòa tháp để đứng trước mặt Dinin. Kẻ lạ mặt giữ nguyên tư thế truyền thống của một bậc thầy Học Viện drow: hai cánh tay đưa ra trước, gập ở khuỷu, đôi bàn tay áp chặt vào nhau, bàn tay này chồng lên bàn tay kia trước ngực.</p>
+<p>Tư thế ấy là điều duy nhất ở kẻ này mà Dinin thấy bình thường. "Chào ngài, Kẻ Vô Diện," hắn ra hiệu bằng thủ ngữ im lặng của người drow—một thứ ngôn ngữ chi tiết chẳng kém gì lời nói. Tuy nhiên, cái run khẽ nơi đầu ngón tay của Dinin lại phản bội vẻ điềm tĩnh trên khuôn mặt hắn, bởi cảnh tượng về gã pháp sư này đẩy dây thần kinh của hắn căng lên đến cực hạn hơn bất kỳ điều gì hắn từng trải qua.</p>
+<p>"Nhị Nam Do'Urden," gã pháp sư đáp lại bằng thủ ngữ. "Ngươi đã mang tiền công cho ta chưa?"</p>
+<p>"Ngươi sẽ được đền đáp xứng đáng," Dinin ra hiệu sắc lạnh, lấy lại bình tĩnh nhờ cơn giận bắt đầu sục sôi. "Ngươi dám nghi ngờ lời hứa của Malice Do'Urden, Mẫu Tộc Trưởng của Daermon N'a'shezbaernon, Gia tộc thứ Mười của Menzoberranzan sao?"</p>
+<p>Kẻ Vô Diện chùng vai lùi lại, biết mình vừa lỡ lời. "Thứ lỗi cho ta, Nhị Nam của Gia tộc Do'Urden," hắn đáp, quỳ xuống một gối trong tư thế thần phục. Kể từ khi bước chân vào âm mưu này, gã pháp sư vẫn luôn nơm nớp lo sợ rằng sự nóng vội có thể khiến hắn trả giá bằng mạng sống. Hắn từng bị cuốn vào cơn bùng nổ dữ dội của một trong những thí nghiệm ma thuật do chính mình tiến hành; thảm kịch ấy đã làm tan chảy toàn bộ đường nét trên khuôn mặt hắn, chỉ để lại một mảng nóng rực trống trơn đầy chất nhầy trắng và xanh lục. Mẫu Tộc Trưởng Malice Do'Urden, người nổi danh khắp thành phố rộng lớn với tài pha chế độc dược và thuốc mỡ chẳng kém bất kỳ ai, đã trao cho hắn một tia hy vọng mà hắn không thể bỏ qua.</p>
+<p>Chẳng có chút thương hại nào lọt vào trái tim chai sạn của Dinin, nhưng Gia tộc Do'Urden cần gã pháp sư này. "Ngươi sẽ có được thuốc mỡ của mình," Dinin điềm tĩnh hứa hẹn, "khi Alton DeVir đã chết."</p>
+<p>"Tất nhiên rồi," gã pháp sư đồng ý. "Đêm nay ư?"</p>
+<p>Dinin khoanh tay và cân nhắc câu hỏi. Mẫu Tộc Trưởng Malice đã căn dặn hắn rằng Alton DeVir phải chết ngay khi trận chiến giữa hai gia tộc bắt đầu. Nhưng lúc này, kịch bản ấy lại có vẻ quá gọn gàng, quá dễ dàng đối với Dinin. Kẻ Vô Diện không bỏ lỡ tia sáng lóe lên đột ngột làm rực sáng ánh đỏ thẫm trong đôi mắt cảm nhiệt của gã Do'Urden trẻ tuổi.</p>
+<p>"Hãy đợi cho đến khi ánh sáng của Narbondel gần đạt đỉnh," Dinin đáp, đôi tay múa theo những ký hiệu đầy phấn khích còn cái nhăn mặt của hắn trông giống một nụ cười méo mó hơn.</p>
+<p>"Để tên nhóc xấu số ấy biết về số phận gia tộc mình trước khi chết chăng?" gã pháp sư hỏi, đoán ra ý đồ độc địa ẩn sau chỉ thị của Dinin.</p>
+<p>"Ngay khi đòn kết liễu giáng xuống," Dinin trả lời. "Hãy để Alton DeVir chết trong tuyệt vọng."</p>
+<hr class="scene-break">
+<p>Dinin quay lại lấy thú cưỡi và phóng vút đi dọc theo những hành lang vắng lặng, tìm một lối rẽ cắt ngang dẫn hắn trở vào thành phố qua một lối vào khác. Hắn tiến vào từ rìa phía đông của đại động, khu vực sản xuất lương thực của Menzoberranzan, nơi không một gia tộc drow nào nhìn thấy hắn vừa đi từ ngoài thành phố về và nơi chỉ có lác đác vài cột măng đá tầm thường mọc lên từ nền đá phẳng. Dinin thúc con thằn lằn chạy dọc theo bờ hồ Donigarten—cái ao nhỏ của thành phố với hòn đảo phủ đầy rêu xanh nuôi thả một đàn khá đông những sinh vật giống gia súc gọi là rothe. Hàng trăm tên goblin và orc ngẩng đầu lên khỏi công việc chăn thả và đánh cá để dõi theo bóng gã chiến binh drow lướt qua vun vút. Biết rõ thân phận nô lệ cùng những điều cấm kỵ của mình, chúng cẩn thận không dám nhìn thẳng vào mắt Dinin.</p>
+<p>Dù sao Dinin cũng chẳng thèm để tâm tới chúng. Hắn đang quá đỗi chìm đắm trong sự khẩn trương của thời khắc này. Hắn thúc gót vào hông con thằn lằn để nó lao đi nhanh hơn nữa khi trở lại những đại lộ bằng phẳng và uốn lượn nằm giữa những tòa lâu đài drow rực sáng. Hắn hướng về khu vực trung nam của thành phố, về phía rừng nấm khổng lồ đánh dấu địa phận của những gia tộc danh giá nhất Menzoberranzan.</p>
+<p>Khi vừa vòng qua một khúc cua khuất tầm nhìn, hắn suýt chút nữa đâm sầm vào một nhóm bốn tên bugbear đang đi lang thang. Những sinh vật yêu tinh khổng lồ đầy lông lá ấy khựng lại một thoáng để đánh giá gã drow, rồi chậm rãi nhưng có chủ đích tránh sang một bên nhường đường.</p>
+<p>Lũ bugbear nhận ra hắn là thành viên của Gia tộc Do'Urden, Dinin biết thừa. Hắn là quý tộc, con trai của một Đại Tư Tế, và họ của hắn—Do'Urden—chính là tên gia tộc hắn. Trong số hai vạn Tiên Hắc Ám ở Menzoberranzan, chỉ khoảng một nghìn người là quý tộc, thực chất là con cháu của sáu mươi bảy gia tộc được công nhận trong thành phố. Phần còn lại đều là binh lính thường dân.</p>
+<p>Lũ bugbear không phải những sinh vật ngu ngốc. Chúng phân biệt được quý tộc với thường dân, và dù người drow không đeo gia huy lộ liễu bên ngoài, kiểu tóc trắng muốt cắt nhọn có đuôi của Dinin cùng hoa văn đặc trưng gồm những đường chỉ tím và đỏ trên tấm áo choàng piwafwi đen tuyền đã quá đủ để cho chúng biết hắn là ai.</p>
+<p>Sự cấp bách của nhiệm vụ thúc giục Dinin, nhưng hắn không thể bỏ qua sự xấc xược của lũ bugbear. Nếu hắn là thành viên của Gia tộc Baenre hay một trong bảy gia tộc thống trị kia, liệu chúng có cuống cuồng chạy biến đi nhanh hơn thế nhiều không? hắn tự hỏi.</p>
+<p>"Lũ chúng bay sẽ sớm học được cách kính sợ Gia tộc Do'Urden thôi!" gã Tiên Hắc Ám rít khẽ qua kẽ răng, đoạn quay ngoắt con thằn lằn lao thẳng vào đám quái vật. Lũ bugbear lập tức bỏ chạy tán loạn, rẽ vào một con hẻm ngổn ngang gạch đá và mảnh vụn.</p>
+<p>Dinin tìm thấy niềm khoái trá bằng cách đánh thức năng lực bẩm sinh của chủng tộc mình. Hắn triệu hồi một quả cầu bóng tối—thứ bất khả xâm phạm trước cả thị giác hồng ngoại lẫn thị lực thông thường—chặn ngay trên đường chạy trốn của lũ sinh vật. Hắn tự nhủ việc gây chú ý cho bản thân như thế này thật thiếu khôn ngoan, nhưng chỉ một giây sau, khi nghe thấy tiếng va đập ầm ầm và những câu chửi rủa lắp bắp lúc lũ bugbear mù quáng vấp ngã lăn lóc trên đống đá, hắn cảm thấy hoàn toàn đáng để mạo hiểm.</p>
+<p>Cơn giận đã nguôi ngoai, hắn lại tiếp tục lên đường, chọn một lộ trình cẩn trọng hơn luồn lách qua những bóng râm nhiệt. Là thành viên của gia tộc thứ mười trong thành phố, Dinin có thể đi lại tùy thích trong đại động mà chẳng ai chất vấn, nhưng Mẫu Tộc Trưởng Malice đã ra lệnh rõ ràng rằng bất kỳ ai dính líu tới Gia tộc Do'Urden đều không được phép bị bắt gặp ở gần khu rừng nấm.</p>
+<p>Mẫu Tộc Trưởng Malice, mẹ của Dinin, không phải là người có thể trái lệnh, nhưng xét cho cùng thì đó cũng chỉ là một quy tắc mà thôi. Ở Menzoberranzan, có một quy tắc tối thượng đứng trên mọi luật lệ vụn vặt khác: Đừng để bị bắt gặp.</p>
+<p>Ở rìa phía nam của khu rừng nấm, gã drow bốc đồng đã tìm thấy thứ mình kiếm tìm: một cụm năm cột đá khổng lồ nối liền từ sàn tới trần động, được đục rỗng thành một mạng lưới các gian phòng và liên kết với nhau bằng những lan can cùng cầu đá, cầu kim loại. Những tượng quái thú rực ánh đỏ—biểu tượng của gia tộc—trừng trừng nhìn xuống từ hàng trăm bệ đá như những lính gác thầm lặng. Đây là Gia tộc DeVir, Gia tộc thứ Tư của Menzoberranzan.</p>
+<p>Một hàng rào nấm cao vút bao quanh dinh thự, cứ năm cây lại có một cây nấm thét—một loài nấm có tri giác được đặt tên và ưa chuộng làm lính canh nhờ tiếng thét chói tai báo động mà nó phát ra mỗi khi có sinh vật sống đi ngang qua. Dinin giữ khoảng cách thận trọng, không muốn vô tình kích hoạt một cây nấm thét nào, và cũng thừa biết còn nhiều bùa bảo vệ chết người hơn nữa đang canh giữ pháo đài kia. Mẫu Tộc Trưởng Malice sẽ lo liệu chúng.</p>
+<p>Một sự tĩnh lặng đầy chờ đợi bao trùm bầu không khí khu vực này của thành phố. Khắp Menzoberranzan ai nấy đều biết Mẫu Tộc Trưởng Ginafae của Gia tộc DeVir đã đánh mất ân sủng của Lolth, Nữ Hoàng Nhện—vị thần tối cao của mọi người drow và là cội nguồn sức mạnh thực sự của từng gia tộc. Những chuyện như thế không bao giờ được bàn tán công khai giữa người drow, nhưng bất kỳ ai hay tin đều chắc mẩm rằng một gia tộc bậc dưới nào đó trong hệ thống thứ bậc của thành phố sẽ sớm ra tay đánh úp Gia tộc DeVir đang suy yếu.</p>
+<p>Mẫu Tộc Trưởng Ginafae và gia tộc bà ta là những kẻ cuối cùng hay biết về cơn thịnh nộ của Nữ Hoàng Nhện—đó vốn luôn là cách hành xử xảo quyệt của Lolth—và chỉ cần quan sát bên ngoài Gia tộc DeVir, Dinin cũng nhận ra gia tộc đoản mệnh này đã không còn đủ thời gian để dựng lên hệ thống phòng thủ tử tế. DeVir sở hữu gần bốn trăm binh sĩ, trong đó có rất nhiều nữ giới, nhưng những kẻ mà Dinin trông thấy đang đứng gác dọc theo các lan can lúc này đều có vẻ bồn chồn và bất an.</p>
+<p>Nụ cười của Dinin càng rộng thêm khi hắn nghĩ tới gia tộc của chính mình, thế lực đang lớn mạnh từng ngày dưới sự dẫn dắt mưu lược của Mẫu Tộc Trưởng Malice. Với cả ba người chị em gái đều đang nhanh chóng tiến gần tới địa vị Đại Tư Tế, người anh trai là một pháp sư lão luyện, và ông chú Zaknafein—Bậc Thầy Vũ Khí kiệt xuất nhất toàn Menzoberranzan—ngày đêm miệt mài huấn luyện ba trăm binh sĩ, Gia tộc Do'Urden là một cỗ máy chiến tranh hoàn chỉnh. Hơn nữa, Mẫu Tộc Trưởng Malice, trái ngược với Ginafae, đang thụ hưởng trọn vẹn ân sủng của Nữ Hoàng Nhện.</p>
+<p>"Daermon N'a'shezbaernon," Dinin lẩm bẩm dưới hơi thở, dùng tên gọi cổ xưa và trang trọng của Gia tộc Do'Urden. "Gia tộc thứ Chín của Menzoberranzan!" Hắn rất thích cái âm hưởng ấy.</p>
+<hr class="scene-break">
+<p>Cách đó nửa thành phố, phía sau ban công tỏa ánh bạc và khung cửa vòm nằm cao hai mươi bộ trên vách tây đại động, các nhân vật chủ chốt của Gia tộc Do'Urden đang quây quần để chốt lại những kế hoạch cuối cùng cho công việc đêm nay. Trên bục cao cuối gian đại sảnh tiếp khách nhỏ, Mẫu Tộc Trưởng Malice uy nghiêm ngồi đó, bụng bầu căng tròn trong những giờ khắc cuối cùng của thai kỳ. Ngồi hai bên bà ở những vị trí danh dự là ba người con gái: Maya, Vierna, và cô con gái cả Briza, một Đại Tư Tế của Lolth vừa mới được thụ phong. Maya và Vierna trông như những phiên bản trẻ trung hơn của mẹ mình, mảnh mai và nhỏ nhắn đến đánh lừa thị giác, dẫu mang trong mình sức mạnh phi thường. Tuy nhiên, Briza lại hầu như chẳng có nét nào giống gia đình. Ả to lớn—khổng lồ theo tiêu chuẩn của người drow—với bờ vai và cặp hông đầy đặn. Những ai hiểu rõ Briza đều cho rằng vóc dáng của ả chỉ là hệ quả từ tính khí của ả; một cơ thể nhỏ bé hơn sẽ chẳng thể nào chứa nổi cơn thịnh nộ và bản tính tàn bạo của vị Đại Tư Tế mới nhất nhà Do'Urden.</p>
+<p>"Dinin hẳn sẽ sớm quay về," Rizzen, vị Phu Quân đương nhiệm của gia tộc, lên tiếng, "để báo cho chúng ta biết thời cơ tấn công đã chín muồi hay chưa."</p>
+<p>"Chúng ta sẽ xuất phát trước khi Narbondel đón lấy ánh sáng ban mai!" Briza quát lại hắn bằng chất giọng trầm dày nhưng sắc như dao cạo. Ả quay sang mẹ mình với một nụ cười méo mó, tìm kiếm sự tán đồng vì đã dạy cho tên nam giới kia biết thân biết phận.</p>
+<p>"Đứa trẻ sẽ chào đời đêm nay," Mẫu Tộc Trưởng Malice giải thích với người chồng đang lo âu. "Chúng ta sẽ hành động bất kể Dinin mang tin gì về."</p>
+<p>"Đó sẽ là một bé trai," Briza rên rỉ, chẳng thèm giấu giếm nỗi thất vọng, "đứa con trai thứ ba còn sống của Gia tộc Do'Urden."</p>
+<p>"Để hiến tế cho Lolth," Zaknafein chen vào—cựu Phu Quân của gia tộc, người hiện đang giữ trọng trách Bậc Thầy Vũ Khí. Gã chiến binh drow lão luyện dường như khá hài lòng trước ý nghĩ về lễ hiến tế, cũng giống như Nalfein, trưởng nam của gia tộc, kẻ đang đứng ngay bên cạnh Zak. Nalfein là Trưởng Nam, và hắn chẳng cần thêm đối thủ cạnh tranh nào khác ngoài Dinin trong hàng ngũ Gia tộc Do'Urden.</p>
+<p>"Đúng theo cổ lệ," Briza gầm gừ, ánh đỏ trong mắt ả rực sáng lên. "Để trợ lực cho chiến thắng của chúng ta!"</p>
+<p>Rizzen khẽ cựa mình đầy bất an. "Thưa Mẫu Tộc Trưởng Malice," hắn đánh liều lên tiếng, "người hiểu rõ những gian nan của việc sinh nở. Liệu cơn đau có khiến người phân tâm—"</p>
+<p>"Ngươi dám chất vấn Mẫu Tộc Trưởng sao?" Briza bật dậy sắc lạnh, tay vớ lấy chiếc roi đầu rắn đeo gọn ghẽ—và đang uốn éo—bên thắt lưng. Mẫu Tộc Trưởng Malice giơ tay ra hiệu ngăn ả lại.</p>
+<p>"Hãy lo việc chiến đấu đi," vị Mẫu Tộc Trưởng nói với Rizzen. "Để nữ giới trong gia tộc lo liệu những chuyện hệ trọng của trận đánh này."</p>
+<p>Rizzen lại cựa mình và cúi gằm mặt xuống.</p>
+<hr class="scene-break">
+<p>Dinin đi tới hàng rào rèn bằng ma thuật nối liền pháo đài trong vách tây thành phố với hai tháp măng đá nhỏ của Gia tộc Do'Urden, tạo thành khoảng sân trước của dinh thự. Hàng rào làm từ adamantite, thứ kim loại cứng nhất toàn thế giới, trên đó trang trí hàng trăm hình chạm khắc nhện cầm vũ khí, mỗi con đều được yểm những cổ tự và bùa hộ mệnh chết người. Cánh cổng uy nghi của Gia tộc Do'Urden là niềm ghen tị của biết bao gia tộc drow, nhưng vừa mới ngắm nhìn những dinh thự tráng lệ trong rừng nấm về, Dinin chỉ cảm thấy thất vọng khi nhìn vào nơi ở của chính mình. Khu dinh thự trông đơn điệu và có phần trơ trụi, cũng như đoạn vách đá quanh đó, ngoại trừ một điểm nhấn đáng kể: chiếc ban công bằng mithral và adamantite chạy dọc tầng hai, ngay cạnh khung cửa vòm dành riêng cho giới quý tộc trong gia tộc. Mỗi con tiện của chiếc ban công ấy đều mang hàng nghìn nét chạm trổ, tất cả hòa quyện thành một kiệt tác nghệ thuật duy nhất.</p>
+<p>Khác với đại đa số các gia tộc ở Menzoberranzan, Gia tộc Do'Urden không đứng tách biệt giữa những rừng thạch nhũ và măng đá. Phần lớn kiến trúc nằm sâu bên trong một hang động, và dẫu bố cục này không thể phủ nhận là vô cùng dễ phòng thủ, Dinin vẫn ước ao gia tộc mình có thể phô diễn thêm đôi chút vẻ uy nghi tráng lệ.</p>
+<p>Một tên lính phấn khích vội vã chạy tới mở cổng cho vị Nhị Nam trở về. Dinin lướt thẳng qua hắn chẳng buồn buông một lời chào rồi sải bước băng qua sân, ý thức rõ hơn một trăm ánh mắt tò mò đang đổ dồn về phía mình. Đám binh lính và nô lệ đều biết sứ mệnh đêm nay của Dinin có liên quan đến trận chiến đang được mong đợi.</p>
+<p>Không có cầu thang nào dẫn lên chiếc ban công ánh bạc ở tầng hai của Gia tộc Do'Urden. Đây cũng là một biện pháp đề phòng nhằm tách biệt giới lãnh đạo gia tộc khỏi đám hạ đẳng và nô lệ. Quý tộc drow không cần cầu thang; một biểu hiện khác của năng lực ma thuật bẩm sinh cho phép họ sử dụng thuật lơ lửng. Hầu như chẳng cần suy nghĩ có ý thức về hành động ấy, Dinin nhẹ nhàng trôi bổng lên không trung rồi hạ xuống ban công.</p>
+<p>Hắn vội vã băng qua khung cửa vòm và đi dọc hành lang trung tâm của dinh thự, nơi được thắp sáng lờ mờ bằng những sắc màu dịu nhẹ của lửa tiên—đủ để nhìn thấy trong phổ ánh sáng thông thường nhưng không quá chói để làm vô hiệu thị giác hồng ngoại. Cánh cửa đồng chạm trổ công phu ở cuối hành lang đánh dấu đích đến của vị Nhị Nam, và hắn dừng lại trước cửa để đôi mắt mình kịp chuyển về phổ hồng ngoại. Khác với hành lang, căn phòng phía sau cánh cửa không hề có nguồn sáng. Đó là đại sảnh tiếp khách của các Đại Tư Tế, phòng tiền sảnh dẫn vào đại thánh đường của Gia tộc Do'Urden. Những gian phòng tư tế của người drow, tuân theo các nghi lễ đen tối của Nữ Hoàng Nhện, không phải là chốn dành cho ánh sáng.</p>
+<p>Khi cảm thấy đã sẵn sàng, Dinin đẩy thẳng cửa bước vào, không chút do dự gạt phăng hai nữ lính canh đang sững sờ để tiến bước hiên ngang tới đứng trước mặt mẹ mình. Cả ba cô con gái trong gia tộc đều nheo mắt nhìn người em trai xấc xược và ngạo mạn. <em>Dám xông vào mà không xin phép!</em> hắn biết rõ họ đang nghĩ gì. <em>Ước gì đêm nay chính hắn là kẻ bị đem đi hiến tế!</em></p>
+<p>Dù rất thích thú với việc thử thách giới hạn của địa vị thấp kém nơi một nam giới, Dinin vẫn không thể phớt lờ những ánh nhìn đầy đe dọa từ Vierna, Maya và Briza. Là nữ giới, họ to lớn và khỏe mạnh hơn Dinin, lại được rèn luyện cả đời để sử dụng những quyền năng tư tế và thứ vũ khí tàn độc của người drow. Dinin dõi mắt nhìn những phần nối dài ma thuật của các nữ tư tế—những chiếc roi đầu rắn đáng sợ đeo bên thắt lưng các chị em hắn—bắt đầu ngọ nguậy đầy háo hức chờ đón hình phạt mà chúng sắp giáng xuống. Cán roi làm bằng adamantite trông khá bình thường, nhưng thân roi và nhiều chiếc đầu của nó đều là những con rắn sống. Đặc biệt là chiếc roi của Briza, một thứ hung khí sáu đầu tàn độc, đang nhảy múa và quằn quại, tự thắt thành những nút thắt quanh chiếc thắt lưng giữ nó. Briza luôn là kẻ ra tay trừng phạt nhanh nhất.</p>
+<p>Tuy nhiên, Mẫu Tộc Trưởng Malice dường như lại hài lòng với dáng vẻ ngông nghênh của Dinin. Theo thước đo của bà, vị Nhị Nam này biết rõ vị trí của mình và luôn tuân theo mệnh lệnh của bà một cách không sợ hãi, không chút chất vấn.</p>
+<p>Dinin tìm thấy sự an tâm trong nét mặt điềm tĩnh của mẹ mình, hoàn toàn trái ngược với những khuôn mặt nóng rực trắng xóa vì giận dữ của ba người chị em gái. "Mọi thứ đã sẵn sàng," hắn nói với bà. "Gia tộc DeVir đang co cụm trong hàng rào của chúng—tất nhiên là trừ Alton, kẻ vẫn ngu ngốc mải mê học hành ở Sorcere."</p>
+<p>"Ngươi đã gặp Kẻ Vô Diện chưa?" Mẫu Tộc Trưởng Malice hỏi.</p>
+<p>"Học Viện đêm nay rất yên ắng," Dinin đáp. "Cuộc gặp của chúng ta diễn ra hoàn hảo."</p>
+<p>"Hắn đã đồng ý với giao kèo của chúng ta chứ?"</p>
+<p>"Alton DeVir sẽ được xử lý thỏa đáng," Dinin cười khẩy. Đúng lúc ấy, hắn chợt nhớ tới thay đổi nhỏ mà mình đã tự ý thêm vào kế hoạch của Mẫu Tộc Trưởng Malice—trì hoãn việc hành quyết Alton chỉ để thỏa mãn cơn khát tàn nhẫn của riêng mình. Ý nghĩ ấy kéo theo một ký ức khác nữa: các Đại Tư Tế của Lolth sở hữu một tài năng đáng rợn là đọc suy nghĩ.</p>
+<p>"Alton sẽ chết đêm nay," Dinin nhanh chóng hoàn tất câu trả lời, trấn an những người khác trước khi họ kịp dò xét sâu hơn để tìm chi tiết cụ thể.</p>
+<p>"Tuyệt vời," Briza gầm gừ. Dinin thở phào nhẹ nhõm đôi chút.</p>
+<p>"Vào nghi thức hòa cảm," Mẫu Tộc Trưởng Malice ra lệnh.</p>
+<p>Bốn nam giới drow tiến tới quỳ gối trước vị Mẫu Tộc Trưởng và các con gái bà: Rizzen trước Malice, Zaknafein trước Briza, Nalfein trước Maya, và Dinin trước Vierna. Các nữ tư tế đồng thanh tụng niệm, nhẹ nhàng đặt một bàn tay lên trán người chiến binh tương ứng của mình, hòa nhịp cùng những cảm xúc mãnh liệt bên trong hắn.</p>
+<p>"Các ngươi đã biết vị trí của mình," Mẫu Tộc Trưởng Malice nói khi nghi lễ hoàn tất. Bà nhăn mặt nén chịu một cơn co thắt nữa. "Hãy để công việc của chúng ta bắt đầu."</p>
+<hr class="scene-break">
+<p>Chưa đầy một giờ sau, Zaknafein và Briza đứng cạnh nhau trên ban công bên ngoài lối vào tầng trên của Gia tộc Do'Urden. Phía dưới họ, trên nền đại động, lữ đoàn thứ hai và thứ ba thuộc quân đội gia tộc—dưới quyền Rizzen và Nalfein—đang hối hả chuẩn bị, buộc lên người những dây da và mảnh kim loại đã được làm nóng: thứ ngụy trang nhằm phá vỡ hình dáng đặc trưng của người tiên trước đôi mắt cảm nhiệt của người drow. Nhóm của Dinin, đội tiên phong bao gồm một trăm nô lệ goblin, đã xuất phát từ lâu.</p>
+<p>"Cả thành phố sẽ phải biết đến chúng ta sau đêm nay," Briza nói. "Chẳng ai ngờ được một gia tộc thứ mười lại dám ra tay chống lại một thế lực hùng mạnh như DeVir. Khi những lời xì xào lan tỏa sau cuộc tắm máu đêm nay, ngay cả Baenre cũng sẽ phải để mắt tới Daermon N'a'shezbaernon!" Ả nhoài người qua lan can để dõi theo hai lữ đoàn xếp thành hàng ngũ và bắt đầu tiến bước, lặng lẽ, theo những con đường riêng biệt dẫn xuyên qua thành phố ngoằn ngoèo tới rừng nấm và pháo đài năm cột của Gia tộc DeVir.</p>
+<p>Zaknafein dán mắt vào tấm lưng của cô con gái cả nhà Mẫu Tộc Trưởng Malice, chẳng khao khát điều gì hơn là cắm phập một lưỡi dao găm vào xương sống của ả. Thế nhưng, như mọi khi, sự tỉnh táo đã giữ bàn tay lão luyện của Zak nằm yên đúng chỗ.</p>
+<p>"Ngươi đã mang đủ đồ nghề chưa?" Briza hỏi, tỏ ra tôn trọng Zak hơn hẳn so với lúc Mẫu Tộc Trưởng Malice còn ngồi bảo bọc bên cạnh ả. Zak chỉ là một nam giới, một thường dân được phép mang họ của gia tộc chỉ vì đôi khi hắn hầu hạ Mẫu Tộc Trưởng Malice trên phương diện phu quân và từng có thời làm Phu Quân của gia tộc. Dẫu vậy, Briza vẫn sợ chọc giận hắn. Zak là Bậc Thầy Vũ Khí của Gia tộc Do'Urden, một nam giới cao lớn và vạm vỡ, khỏe mạnh hơn hầu hết nữ giới, và những ai từng chứng kiến cơn cuồng nộ chiến đấu của hắn đều xếp hắn vào hàng những chiến binh kiệt xuất nhất bất kể nam nữ trên toàn Menzoberranzan. Ngoài Briza và mẹ ả—cả hai đều là Đại Tư Tế của Nữ Hoàng Nhện—thì Zaknafein, với kiếm thuật vô song của mình, chính là con át chủ bài của Gia tộc Do'Urden.</p>
+<p>Zak giơ chiếc mũ trùm màu đen lên và mở chiếc túi nhỏ đeo bên thắt lưng, để lộ vài quả cầu gốm tí hon.</p>
+<p>Briza mỉm cười độc ác và xoa xoa đôi bàn tay thon dài vào nhau. "Mẫu Tộc Trưởng Ginafae sẽ chẳng lấy làm vui vẻ gì đâu," ả thì thầm.</p>
+<p>Zak đáp lại bằng một nụ cười rồi quay ra ngắm nhìn đoàn binh sĩ đang khuất dần. Chẳng có gì mang lại cho vị Bậc Thầy Vũ Khí nhiều khoái cảm hơn việc giết chóc Tiên Hắc Ám, đặc biệt là các tư tế của Lolth.</p>
+<p>"Chuẩn bị đi," Briza nói sau vài phút.</p>
+<p>Zak hất mái tóc dày ra khỏi mặt và đứng thẳng đơ, hai mắt nhắm nghiền. Briza chậm rãi rút cây đũa phép ra, bắt đầu lời tụng niệm kích hoạt pháp khí. Ả khẽ gõ lên một bên vai Zak, rồi bên vai kia, đoạn giữ cây đũa phép bất động phía trên đầu hắn.</p>
+<p>Zak cảm nhận những hạt bụi băng giá rơi lả tả xuống người mình, thấm qua quần áo, giáp trụ, thậm chí xuyên vào da thịt, cho đến khi hắn cùng toàn bộ trang bị đều hạ xuống một mức nhiệt độ và sắc độ đồng nhất. Zak căm ghét cái lạnh ma thuật này—nó mang lại cảm giác giống hệt như hắn vẫn tưởng tượng về cái chết—nhưng hắn biết rõ rằng dưới tác dụng của lớp bụi từ cây đũa phép, trước đôi mắt cảm nhiệt của mọi sinh vật Underdark, hắn chỉ là một khối xám xịt như đá thường, tầm thường và hoàn toàn vô hình.</p>
+<p>Zak mở mắt và rùng mình, co duỗi các ngón tay để chắc chắn chúng vẫn đủ linh hoạt để thi triển tuyệt kỹ sắc bén của mình. Hắn quay lại nhìn Briza, lúc này đã bắt đầu thi triển thần chú thứ hai: phép triệu hồi. Phép này cần một lúc lâu, nên Zak tựa lưng vào tường và một lần nữa nghiền ngẫm nhiệm vụ đầy hiểm nguy nhưng cũng lắm thú vị đang chờ phía trước. Mẫu Tộc Trưởng Malice thật chu đáo làm sao khi giao trọn đám tư tế của Gia tộc DeVir cho một mình hắn!</p>
+<p>"Xong rồi," Briza tuyên bố sau vài phút. Ả hướng ánh mắt Zak lên cao, về phía bóng tối bên dưới vòm trần khuất tầm mắt của đại động bao la.</p>
+<p>Zak phát hiện ra tác phẩm của Briza trước tiên: một luồng khí đang tiến lại gần, ánh sắc vàng và ấm hơn không khí bình thường trong hang động. Một luồng khí sống động.</p>
+<p>Sinh vật ấy, một thực thể triệu hồi từ cõi nguyên tố, cuộn xoáy rồi lơ lửng ngay phía ngoài mép ban công, ngoan ngoãn chờ lệnh của kẻ triệu hồi nó.</p>
+<p>Zak không chút chần chừ. Hắn nhảy phóc vào giữa luồng khí, để nó nâng đỡ mình lơ lửng trên không trung.</p>
+<p>Briza giơ tay chào tiễn biệt hắn lần cuối rồi ra hiệu cho tên hầu nguyên tố của ả bay đi. "Chúc chiến đấu thuận lợi," ả gọi với theo Zak, dù hắn đã hoàn toàn vô hình giữa khoảng không phía trên ả.</p>
+<p>Zak bật cười khẽ trước sự trớ trêu trong lời nói của ả khi thành phố Menzoberranzan uốn lượn trải dài bên dưới hắn. Ả muốn đám tư tế của Gia tộc DeVir phải chết chắc chắn chẳng kém gì Zak, nhưng vì những lý do hoàn toàn khác biệt. Gạt mọi rắc rối sang một bên, Zak cũng sẽ sung sướng chẳng kém gì nếu được hạ sát đám tư tế của chính Gia tộc Do'Urden.</p>
+<p>Vị Bậc Thầy Vũ Khí rút một trong những thanh kiếm adamantite của mình—một thứ vũ khí drow được rèn bằng ma thuật và sắc bén đến khó tin với lưỡi kiếm thấm đẫm ma lực sát thương. "Quả là một trận chiến thuận lợi," hắn thì thầm. Giá mà Briza biết nó thuận lợi đến nhường nào.</p>
+        </div>
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+          <a class="nav-btn nav-prev" href="#part-1">← Phần Một — Địa Vị</a>
+          <a class="nav-btn nav-next" href="#chapter-2">Chương 2: Sự Sụp Đổ Của Gia Tộc DeVir →</a>
+        </nav>
+      </article>
+        
+
+      <article id="chapter-2" class="ebook-section kind-chapter" data-title="Chương 2: Sự Sụp Đổ Của Gia Tộc DeVir">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">Chương 2</div>
+          <h2 class="chapter-title">Sự Sụp Đổ Của Gia Tộc DeVir</h2>
+          <div class="chapter-original">Chapter 2: The Fall of House DeVir · ~28 phút đọc</div>
+          <div class="chapter-ornament" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+        <div class="chapter-body">
+          <p>Dinin hài lòng nhận thấy bất kỳ tên bugbear lang thang nào, hay bất kỳ kẻ nào thuộc vô vàn chủng tộc hợp nên Menzoberranzan — kể cả người drow — giờ đây đều vội vã dạt khỏi đường đi của hắn. Lần này, Nhị Nam của Gia tộc Do'Urden không đi một mình. Gần sáu mươi binh sĩ của gia tộc bước đều thành những hàng ngũ chặt chẽ ngay phía sau hắn. Sau lưng họ, cũng xếp thành hàng lối tương tự nhưng chẳng mảy may hào hứng với cuộc phiêu lưu này, là một trăm tên nô lệ có vũ trang thuộc các chủng tộc hạ đẳng — goblin, orc và bugbear.</p>
+
+<p>Với những kẻ đứng xem, chẳng còn gì phải nghi ngờ nữa: một gia tộc drow đang hành quân ra trận. Đây không phải chuyện xảy ra hằng ngày ở Menzoberranzan, nhưng cũng chẳng phải điều bất ngờ. Ít nhất mỗi thập kỷ một lần, lại có một gia tộc quyết định rằng vị thế của mình trong thứ bậc thành phố có thể được nâng cao bằng cách xóa sổ một gia tộc khác. Đó là một canh bạc đầy rủi ro, bởi toàn bộ quý tộc của gia tộc “nạn nhân” phải bị thủ tiêu nhanh chóng và im lặng. Nếu chỉ một kẻ sống sót để đứng ra cáo buộc kẻ chủ mưu, gia tộc tấn công sẽ bị hệ thống “công lý” tàn nhẫn của Menzoberranzan diệt tuyệt không thương tiếc.</p>
+
+<p>Thế nhưng, nếu cuộc đột kích được thực hiện hoàn hảo và xảo quyệt đến từng chi tiết, sẽ chẳng có hậu quả nào xảy ra cả. Cả thành phố, thậm chí cả Hội Đồng Thống Trị gồm tám vị Mẫu Tộc Trưởng đứng đầu, sẽ ngầm tán thưởng lòng dũng cảm cùng trí tuệ của kẻ tấn công, và chẳng ai còn nhắc nửa lời về biến cố ấy nữa.</p>
+
+<p>Dinin chọn một lộ trình vòng vèo, không muốn để lại dấu vết nối thẳng giữa Gia tộc Do'Urden và Gia tộc DeVir. Nửa giờ sau, lần thứ hai trong đêm nay, hắn len lỏi tới rìa phía nam của rừng nấm, trước cụm măng đá nơi Gia tộc DeVir tọa lạc. Binh sĩ của hắn hăm hở tràn ra phía sau, sẵn sàng vũ khí và quan sát kỹ lưỡng cấu trúc trước mặt.</p>
+
+<p>Đám nô lệ di chuyển chậm chạp hơn. Nhiều tên đảo mắt tìm đường tẩu thoát, bởi trong thâm tâm chúng biết rõ mình chắc chắn sẽ bỏ mạng trong trận chiến này. Tuy nhiên, chúng sợ cơn thịnh nộ của Tiên Hắc Ám còn hơn cả cái chết, nên chẳng tên nào dám bỏ chạy. Mọi lối ra khỏi Menzoberranzan đều được bảo vệ bởi thứ ma thuật xảo quyệt của người drow, chúng có thể trốn đi đâu được chứ? Mỗi tên trong số chúng đều từng tận mắt chứng kiến những hình phạt tàn bạo mà người drow giáng xuống đầu đám nô lệ bỏ trốn bị bắt lại. Theo hiệu lệnh của Dinin, chúng lập tức nhảy vào vị trí quanh hàng rào nấm.</p>
+
+<p>Dinin thọc tay vào chiếc túi lớn, rút ra một tấm kim loại đã được nung nóng. Hắn lóe tấm kim loại ấy — thứ phát sáng rực rỡ trong phổ hồng ngoại — ba lần về phía sau để ra hiệu cho các đội quân đang tiến lại gần của Nalfein và Rizzen. Rồi, với vẻ ngạo mạn thường thấy, Dinin xoay tít nó lên không trung, bắt gọn rồi cất lại vào trong chiếc túi cách nhiệt kín đáo. Đúng theo tín hiệu xoay vòng ấy, đội quân drow của Dinin lắp những mũi phi tiêu tẩm ma thuật vào những chiếc nỏ tay nhỏ xíu và nhắm vào các mục tiêu đã định sẵn.</p>
+
+<p>Cứ năm cây nấm lại có một cây nấm thét, và mỗi mũi phi tiêu đều mang một bùa chú đủ sức làm câm bặt cả tiếng gầm của rồng.</p>
+
+<p><em>“... hai... ba,”</em> Dinin đếm thầm, bàn tay ra hiệu giữ nhịp bởi chẳng một âm thanh nào có thể lọt ra bên trong quả cầu câm lặng ma thuật đang bao trùm đội quân của hắn. Hắn tưởng tượng ra tiếng “tách” khi dây cung đã căng trên thứ vũ khí nhỏ bé bật ra, phóng mũi phi tiêu cắm phập vào cây nấm thét gần nhất. Cứ thế khắp vòng ngoài cụm măng đá của Gia tộc DeVir, tuyến cảnh báo đầu tiên đã bị bịt miệng một cách có hệ thống bởi ba tá mũi phi tiêu ma thuật.</p>
+
+<hr class="scene-break">
+
+<p>Ở tận nửa bên kia Menzoberranzan, Mẫu Tộc Trưởng Malice, các con gái của bà cùng bốn nữ tư tế thường dân của gia tộc đang tụ họp trong vòng tròn tà ác tám người của Lolth. Họ vây quanh bức tượng vị thần độc ác của mình — một bức điêu khắc bằng đá quý mang hình thù con nhện mặt drow — và khẩn cầu Lolth trợ giúp trong cuộc chiến.</p>
+
+<p>Malice ngồi ở vị trí đầu hàng, tựa lưng trên chiếc ghế nghiêng dành cho việc sinh nở. Briza và Vierna đứng hai bên, Briza nắm chặt lấy tay bà.</p>
+
+<p>Nhóm nữ tư tế tinh tuyển đồng thanh tụng niệm, hợp nhất năng lượng của họ thành một ma pháp tấn công duy nhất. Một lát sau, khi Vierna — người đang liên kết tâm trí với Dinin — nhận biết rằng nhóm tấn công đầu tiên đã vào vị trí, vòng tròn tám người của Gia tộc Do'Urden liền phóng đi những đợt sóng năng lượng tâm linh xâm nhập đầu tiên vào gia tộc đối thủ.</p>
+
+<hr class="scene-break">
+
+<p>Mẫu Tộc Trưởng Ginafae, hai cô con gái của bà cùng năm tư tế chủ chốt trong hàng ngũ thường dân của Gia tộc DeVir đang tụ tập trong gian tiền sảnh tối tăm của thánh đường chính thuộc dinh thự năm cột măng đá. Đêm nào họ cũng tập hợp ở đây để trang nghiêm cầu nguyện kể từ khi Mẫu Tộc Trưởng Ginafae hay tin mình đã đánh mất ân sủng của Lolth. Ginafae hiểu rõ gia tộc mình mong manh đến nhường nào chừng nào bà chưa tìm ra cách xoa dịu Nữ Hoàng Nhện. Có tới sáu mươi sáu gia tộc khác ở Menzoberranzan, và ít nhất hai mươi gia tộc trong số đó đủ gan tấn công Gia tộc DeVir vào lúc bất lợi rành rành như thế này. Cả tám vị tư tế lúc này đều bất an, linh cảm mơ hồ rằng đêm nay sẽ có biến cố xảy ra.</p>
+
+<p>Ginafae là người cảm nhận được đầu tiên — một luồng xung kích lạnh buốt làm rối loạn tri giác khiến bà vấp váp ngay giữa lời cầu xin tha thứ. Những tư tế khác của Gia tộc DeVir lo lắng liếc nhìn sự lỡ lời khác thường của vị Mẫu Tộc Trưởng, chờ đợi lời xác nhận.</p>
+
+<p>“Chúng ta đang bị tấn công,” Ginafae thì thào với họ, đầu bà đã bắt đầu đau nhói âm ỉ dưới đợt công kích ngày càng dữ dội từ các tư tế đáng gờm của Gia tộc Do'Urden.</p>
+
+<hr class="scene-break">
+
+<p>Tín hiệu thứ hai từ Dinin thúc đẩy đội quân nô lệ hành động. Vẫn lấy sự lén lút làm đồng minh, chúng lặng lẽ lao tới hàng rào nấm và vung những thanh kiếm bản rộng chém phăng lối mở. Nhị Nam của Gia tộc Do'Urden đứng nhìn và thích thú khi sân trong của Gia tộc DeVir bị chọc thủng dễ dàng. “Đội gác chẳng hề phòng bị chút nào,” hắn thầm thì mỉa mai không thành tiếng với những bức tượng gargoyle phát sáng đỏ rực trên tường cao. Đêm nay trước đó, đám tượng ấy trông thật đáng gờm. Giờ đây chúng chỉ biết trơ mắt nhìn một cách bất lực.</p>
+
+<p>Dinin nhận ra sự háo hức được kìm nén nhưng ngày càng dâng cao nơi các binh sĩ xung quanh; cơn khát chiến của người drow đã gần như không thể ghìm giữ nổi. Thỉnh thoảng lại lóe lên một tia sáng chết chóc khi một tên nô lệ vấp phải cổ ngữ phòng vệ, nhưng vị Nhị Nam cùng những người drow khác chỉ bật cười trước cảnh tượng đó. Các chủng tộc hạ đẳng chẳng qua chỉ là đám “tốt thí” có thể vứt bỏ của đội quân Gia tộc Do'Urden. Mục đích duy nhất khi dẫn lũ goblinoid tới Gia tộc DeVir là để chúng kích hoạt những cái bẫy chết người và hệ thống phòng thủ dọc vòng ngoài, dọn đường cho Tiên Hắc Ám — những chiến binh thực thụ.</p>
+
+<p>Hàng rào giờ đã bị phá toang, và mọi sự bí mật đều bị ném bỏ. Binh sĩ của Gia tộc DeVir xông ra chặn đánh đám nô lệ xâm lược ngay trong khuôn viên. Dinin vừa mới kịp giơ tay chuẩn bị ra lệnh tấn công thì sáu mươi chiến binh drow đang sốt ruột của hắn đã bật dậy lao lên, gương mặt vặn vẹo trong niềm khoái trá độc ác và vũ khí vung vẩy đầy đe dọa.</p>
+
+<p>Thế nhưng họ vẫn dừng bước đúng theo hiệu lệnh, nhớ ra nhiệm vụ cuối cùng được giao phó. Mọi người drow, dù quý tộc hay thường dân, đều sở hữu những năng lực ma thuật bẩm sinh nhất định. Tạo ra một quả cầu bóng tối, như Dinin đã làm với lũ bugbear trên phố hồi đầu đêm, là chuyện dễ như trở bàn tay ngay cả với kẻ thấp kém nhất trong loài Tiên Hắc Ám. Lúc này cũng vậy, sáu mươi binh sĩ Do'Urden đồng loạt phủ kín chu vi của Gia tộc DeVir bên trên hàng rào nấm bằng hết quả cầu bóng tối này đến quả cầu bóng tối khác.</p>
+
+<p>Dẫu đã cẩn trọng và lén lút đến đâu, Gia tộc Do'Urden vẫn biết có rất nhiều cặp mắt đang dõi theo cuộc đột kích. Nhân chứng không phải là vấn đề quá lớn; họ không thể, hoặc chẳng thèm bận tâm đến việc nhận diện gia tộc tấn công. Nhưng tập tục và luật lệ đòi hỏi phải có những nỗ lực che giấu nhất định — đó là phép tắc trong chiến tranh của người drow. Chỉ trong nháy mắt của một đôi mắt drow rực đỏ, trong mắt phần còn lại của thành phố, Gia tộc DeVir đã biến thành một mảng tối đen trên quang cảnh Menzoberranzan.</p>
+
+<p>Rizzen tiến lên phía sau cậu con trai út. “Làm tốt lắm,” ông ra hiệu bằng thứ ngôn ngữ ngón tay tinh vi của người drow. “Nalfein đã đột nhập từ phía sau.”</p>
+
+<p>“Một chiến thắng dễ dàng,” Dinin ngạo mạn ra hiệu đáp lại, “nếu Mẫu Tộc Trưởng Ginafae và các tư tế của mụ bị cầm chân.”</p>
+
+<p>“Hãy tin vào Mẫu Tộc Trưởng Malice,” Rizzen đáp. Ông vỗ vai con trai rồi theo sau binh sĩ tiến qua hàng rào nấm đã bị phá vỡ.</p>
+
+<p>Tít trên cao phía trên cụm măng đá của Gia tộc DeVir, Zaknafein nằm gọn gàng trong vòng tay gió của hầu cận không trung do Briza triệu hồi, quan sát màn kịch đang diễn ra. Từ vị trí thuận lợi này, Zak có thể nhìn thấu bên trong vòng bóng tối và nghe rõ bên trong vòng câm lặng ma thuật. Đội quân của Dinin — những binh sĩ drow đầu tiên xông vào — đã vấp phải sự kháng cự ở mọi cánh cửa và đang bị đánh tơi bời.</p>
+
+<p>Nalfein cùng đội quân của hắn — những binh sĩ tinh thông phép thuật nhất của Gia tộc Do'Urden — phá rào tiến vào từ phía sau khu dinh thự. Những tia sét và quả cầu axit ma thuật giáng ầm ầm xuống khoảng sân dưới chân các công trình của nhà DeVir, quét sạch cả đám tốt thí của Do'Urden lẫn hàng phòng ngự của DeVir.</p>
+
+<p>Ở sân trước, Rizzen và Dinin chỉ huy những chiến binh tinh nhuệ nhất của Gia tộc Do'Urden. Khi trận chiến thực sự nổ ra, Zak có thể thấy rõ phước lành của Lolth đang đứng về phía gia tộc mình, bởi những nhát chém của binh sĩ Do'Urden nhanh hơn hẳn kẻ thù, và đường đòn của họ cũng chí mạng hơn. Chỉ trong vài phút, cuộc chiến đã tràn hẳn vào bên trong năm cột đá.</p>
+
+<p>Zak duỗi tay xua đi cái lạnh dai dẳng trong cơ bắp và ra lệnh bằng ý niệm cho hầu cận không trung hành động. Ông lao vút xuống trên chiếc giường gió, rồi thả mình rơi tự do vài thước cuối cùng đáp xuống ban công chạy dọc các gian phòng trên cùng của cột đá trung tâm. Ngay lập tức, hai tên lính gác — trong đó có một nữ drow — lao ra nghênh đón ông.</p>
+
+<p>Thế nhưng chúng lại chần chừ trong bối rối, cố nhận diện hình hài thực sự của vệt bóng xám tầm thường trước mặt — và sự chần chừ ấy quá lâu.</p>
+
+<p>Chúng chưa từng nghe danh Zaknafein Do'Urden. Chúng không biết rằng tử thần đã giáng xuống đầu mình.</p>
+
+<p>Chiếc roi của Zak vút ra như chớp, quấn lấy và rạch toạc cổ họng ả nữ drow, trong khi bàn tay kia điều khiển thanh kiếm tung ra một loạt đòn đâm và gạt điêu luyện khiến tên nam drow mất thăng bằng. Zak kết liễu cả hai chỉ trong một chuyển động nhanh như bóng ma: ông xoay cổ tay giật phăng ả nữ drow đang bị roi quấn chặt khỏi ban công, đồng thời xoay người tung một cú đá vào mặt tên nam drow, hất cả hắn rơi xuống nền hang đá bên dưới.</p>
+
+<p>Zak liền lẻn vào bên trong, nơi một tên lính gác khác vừa nhổm dậy đón đầu ông... để rồi đổ gục ngay dưới chân ông.</p>
+
+<p>Zak lướt dọc theo bức tường cong của tòa tháp nhũ đá, cơ thể đã được làm lạnh của ông hòa lẫn hoàn hảo vào vách đá. Binh sĩ của Gia tộc DeVir chạy ngược xuôi quanh ông, cố gắng tổ chức phòng tuyến chống lại đám kẻ địch đã chiếm trọn tầng thấp nhất của mọi công trình và hoàn toàn kiểm soát hai trong số các cột đá. Zak chẳng bận tâm đến họ. Ông gạt bỏ ngoài tai tiếng vũ khí adamantite va chạm leng keng, tiếng hô lệnh và những tiếng thét hấp hối, thay vào đó tập trung toàn bộ tâm trí vào một âm thanh duy nhất sẽ dẫn ông đến đích: một tiếng tụng niệm đồng thanh đầy cuống cuồng.</p>
+
+<p>Ông tìm thấy một hành lang vắng vẻ phủ đầy hình chạm khắc nhện dẫn sâu vào tâm cột đá. Cũng giống như ở Gia tộc Do'Urden, hành lang này kết thúc bằng một bộ cửa đôi lộng lẫy, trên đó trang trí dày đặc hình thù loài nhện. “Chắc hẳn là chỗ này rồi,” Zak lẩm bẩm dưới hơi thở, kéo mũ trùm lên đỉnh đầu.</p>
+
+<p>Một con nhện khổng lồ bất ngờ lao vọt ra từ hốc ẩn nấp ngay bên cạnh ông.</p>
+
+<p>Zak lao sấp xuống sàn, đạp ngược chân xuống dưới bụng con quái vật rồi lăn người một vòng, đâm ngập thanh kiếm vào thân hình phồng căng của nó. Thứ dịch nhầy nhớp nháp phun xối xả lên người vị Bậc Thầy Vũ Khí, còn con nhện thì co giật vài cái rồi chết ngay lập tức.</p>
+
+<p>“Đúng rồi,” Zak thì thầm, lau thứ dịch nhện trên mặt, “chắc chắn là chỗ này.” Ông kéo xác con quái vật trở lại hốc ẩn nấp rồi trượt mình vào nấp bên cạnh nó, hy vọng không ai nhận ra cuộc giao tranh chớp nhoáng vừa rồi.</p>
+
+<p>Qua tiếng vũ khí va chạm vang vọng, Zak biết cuộc chiến đã gần lan lên tới tầng này. Tuy vậy, Gia tộc DeVir dường như đã thiết lập được hàng phòng ngự và cuối cùng cũng đang giữ vững được trận địa.</p>
+
+<p>“Ngay lúc này đi, Malice,” Zak thì thầm, hy vọng Briza — người đang liên kết với ông trong sự hòa nhập tâm trí — sẽ cảm nhận được nỗi sốt ruột của ông. “Đừng để chúng ta chậm trễ!”</p>
+
+<hr class="scene-break">
+
+<p>Trở lại gian tiền sảnh tư tế của Gia tộc Do'Urden, Malice và các thuộc hạ vẫn tiếp tục cuộc tấn công tâm linh tàn khốc vào các tư tế của Gia tộc DeVir. Lolth lắng nghe lời cầu nguyện của họ rõ ràng hơn hẳn đối thủ, ban cho các tư tế nhà Do'Urden những ma pháp mạnh mẽ hơn trong cuộc giao tranh bằng ý niệm. Họ đã dễ dàng đẩy kẻ địch vào thế phòng thủ. Một nữ tư tế cấp thấp trong vòng tròn tám người của nhà DeVir đã bị nghiền nát bởi những đòn xâm nhập tâm linh của Briza và giờ nằm chết trên sàn, chỉ cách chân Mẫu Tộc Trưởng Ginafae vài tấc.</p>
+
+<p>Thế nhưng thế tiến công đột ngột chững lại, và trận chiến dường như đang quay về thế cân bằng. Mẫu Tộc Trưởng Malice, đang vật lộn với cơn chuyển dạ sắp đến, không thể duy trì sự tập trung; thiếu đi giọng nói của bà, ma pháp của vòng tròn tà ác liền suy yếu.</p>
+
+<p>Ngay bên cạnh mẹ mình, Briza đầy uy lực nắm chặt tay bà mạnh đến mức máu bị ép rút hết ra ngoài, khiến bàn tay ấy lạnh ngắt — điểm lạnh duy nhất trên cơ thể đang chuyển dạ của người đàn bà ấy trong tầm nhìn của những kẻ khác. Briza chăm chú quan sát những cơn co thắt cùng chỏm tóc trắng của đứa trẻ sắp chào đời đang ló ra, tính toán chính xác khoảnh khắc lâm bồn. Kỹ thuật chuyển hóa nỗi đau đẻ thành một đòn ma pháp tấn công này chưa từng được thử nghiệm bao giờ ngoài các truyền thuyết, và Briza biết rằng thời điểm chính là yếu tố sống còn.</p>
+
+<p>Ả ghé sát tai mẹ thì thầm, khơi gợi những câu từ của một lời nguyền chết chóc.</p>
+
+<p>Mẫu Tộc Trưởng Malice lặp lại phần mở đầu của câu thần chú, nén những tiếng thở hổn hển và biến cơn cuồng nộ đau đớn của mình thành sức mạnh tấn công.</p>
+
+<p>“<em>Dinnen douward ma brechen tol,</em>” Briza khẩn thiết giục.</p>
+
+<p>“<em>Dinnen douward... maaa... brechen tol!</em>” Malice gầm lên, quyết tâm tập trung xuyên qua cơn đau đến mức cắn bật máu đôi môi mỏng.</p>
+
+<p>Đầu đứa bé đã lộ ra, rõ ràng hơn lần trước, và lần này không thụt vào nữa.</p>
+
+<p>Briza run rẩy, chính ả cũng suýt quên mất câu thần chú. Ả thì thầm cổ ngữ cuối cùng vào tai vị Mẫu Tộc Trưởng, gần như run sợ trước hậu quả của nó.</p>
+
+<p>Malice gom hết hơi thở và lòng can đảm. Bà có thể cảm nhận cơn râm ran của ma pháp rõ rệt chẳng kém gì nỗi đau sinh nở. Trong mắt các cô con gái đang đứng quanh bức tượng nhìn bà đầy kinh ngạc, bà hiện lên như một vệt mờ đỏ rực của cơn thịnh nộ nóng bỏng, những dòng mồ hôi chảy dài sáng chói như hơi nóng của nước sôi.</p>
+
+<p>“<em>Abec,</em>” vị Mẫu Tộc Trưởng cất tiếng, cảm nhận áp lực đang dâng lên tới cực điểm. “<em>Abec.</em>” Bà cảm thấy làn da nóng bỏng bị xé rách, sự giải phóng trơn trượt đột ngột khi đầu đứa bé trượt ra ngoài, niềm khoái cảm đột ngột của sự sinh nở. “<em>Abec di'naBREG DOUWARD!</em>” Malice hét vang, đẩy toàn bộ nỗi đau đớn ra ngoài trong một vụ nổ ma lực tối hậu mạnh đến mức hất ngã cả những nữ tư tế của chính gia tộc mình xuống sàn.</p>
+
+<hr class="scene-break">
+
+<p>Được đẩy đi trên luồng phấn khích tột độ của Mẫu Tộc Trưởng Malice, nguồn ma lực ấy ầm ầm giáng thẳng vào thánh đường của Gia tộc DeVir, đánh tan nát bức tượng đá quý của Lolth, xé toạc bộ cửa đôi thành đống kim loại vặn vẹo, và hất văng Mẫu Tộc Trưởng Ginafae cùng đám thuộc hạ yếu thế của bà xuống sàn.</p>
+
+<p>Zak lắc đầu kinh ngạc khi hai cánh cửa thánh đường bay sượt qua người ông. “Cú đá ra trò đấy, Malice.” Ông khẽ cười rồi xoay người vòng qua lối vào, tiến thẳng vào thánh đường. Dùng thị giác hồng ngoại, ông nhanh chóng quét mắt đếm bảy bóng người còn sống trong căn phòng tối đen, tất cả đều đang loạng choạng gượng dậy, áo choàng rách tươm. Một lần nữa lắc đầu trước sức mạnh trần trụi của Mẫu Tộc Trưởng Malice, Zak kéo sụp mũ trùm che kín mặt.</p>
+
+<p>Một tiếng quất roi gọn lỏn là lời giải thích duy nhất ông đưa ra khi đập vỡ một quả cầu gốm nhỏ xíu ngay dưới chân mình. Vỏ cầu vỡ tan, làm rơi ra một viên bi mà Briza đã yểm bùa dành riêng cho những dịp như thế này — một viên bi phát sáng rực rỡ như ánh nắng ban ngày.</p>
+
+<p>Đối với những đôi mắt vốn quen với bóng tối, được điều chỉnh để cảm nhận bức xạ nhiệt, sự xâm nhập của luồng ánh sáng chói lòa ấy ập đến như một tia chớp mù lòa đầy thống khổ. Tiếng kêu la đau đớn của các nữ tư tế chỉ càng giúp ích cho cuộc dạo bước tàn sát có hệ thống của Zak quanh căn phòng, và ông mỉm cười thật tươi dưới lớp mũ trùm mỗi khi cảm thấy lưỡi kiếm của mình ngập sâu vào da thịt người drow.</p>
+
+<p>Ông nghe thấy tiếng khởi niệm một ma pháp vang lên từ phía đối diện và biết rằng một kẻ nhà DeVir đã hồi phục đủ sau đòn đánh để trở nên nguy hiểm. Thế nhưng vị Bậc Thầy Vũ Khí chẳng cần đến đôi mắt để nhắm mục tiêu; một cú quất roi giòn tan của ông đã giật phăng chiếc lưỡi ngay ra khỏi miệng Mẫu Tộc Trưởng Ginafae.</p>
+
+<hr class="scene-break">
+
+<p>Briza đặt đứa trẻ sơ sinh lên lưng bức tượng nhện và nâng con dao găm nghi lễ lên, dừng lại đôi chút để chiêm ngưỡng kỹ nghệ chế tác tàn độc của nó. Chuôi dao mang hình thân nhện với tám cái chân có ngạnh trông như phủ lông, nhưng lại uốn ngược xuống để làm lưỡi cắt. Briza giơ món hung khí lên trên ngực đứa bé. “Đặt tên cho đứa trẻ đi,” ả khẩn nài mẹ mình. “Nữ Hoàng Nhện sẽ không chấp nhận vật hiến tế chừng nào đứa trẻ chưa có tên!”</p>
+
+<p>Mẫu Tộc Trưởng Malice ngoẹo đầu, cố gắng hiểu ý con gái. Vị Mẫu Tộc Trưởng đã dốc cạn mọi sinh lực vào khoảnh khắc thi triển ma pháp và sinh nở, nên lúc này bà gần như không còn tỉnh táo nữa.</p>
+
+<p>“Đặt tên cho đứa trẻ đi!” Briza ra lệnh, nôn nóng muốn dâng mồi cho vị nữ thần đói khát của mình.</p>
+
+<hr class="scene-break">
+
+<p>“Sắp kết thúc rồi,” Dinin nói với anh trai khi cả hai gặp nhau ở một đại sảnh tầng dưới thuộc một trong các cột đá phụ của Gia tộc DeVir. “Rizzen đang đánh tràn lên tận đỉnh, và có tin rằng công việc ám muội của Zaknafein đã hoàn tất.”</p>
+
+<p>“Bốn mươi binh sĩ của Gia tộc DeVir đã quay sang quy phục chúng ta rồi,” Nalfein đáp.</p>
+
+<p>“Chúng thấy rõ hồi kết rồi đấy,” Dinin cười lớn. “Phục vụ gia tộc này hay gia tộc khác thì cũng vậy thôi, và trong mắt đám thường dân thì chẳng gia tộc nào đáng để chết vì cả. Nhiệm vụ của chúng ta sẽ sớm hoàn thành.”</p>
+
+<p>“Quá nhanh để bất kỳ ai kịp để tâm,” Nalfein nói. “Giờ đây Do'Urden — Daermon N'a'shezbaernon — đã là Gia tộc thứ Chín của Menzoberranzan, còn nhà DeVir thì xuống địa ngục đi!”</p>
+
+<p>“Coi chừng!” Dinin chợt hét lên, đôi mắt mở to giả vờ kinh hãi khi nhìn qua vai anh trai.</p>
+
+<p>Nalfein phản ứng ngay tức khắc, xoay phắt người lại đối mặt với mối nguy phía sau lưng — chỉ để đưa chính lưng mình cho mối nguy thực sự. Ngay khi Nalfein nhận ra mình bị lừa, lưỡi kiếm của Dinin đã trượt sâu vào sống lưng hắn. Dinin áp đầu vào vai anh trai, ghé má mình sát má Nalfein, ngắm nhìn ánh đỏ lấp lánh của hơi ấm dần tắt lịm trong đôi mắt anh mình.</p>
+
+<p>“Quá nhanh để bất kỳ ai kịp để tâm,” Dinin chế nhạo, lặp lại chính lời anh trai vừa nói.</p>
+
+<p>Hắn buông cái xác vô hồn rơi xuống dưới chân. “Giờ đây Dinin mới là Trưởng Nam của Gia tộc Do'Urden, còn Nalfein thì xuống địa ngục đi.”</p>
+
+<hr class="scene-break">
+
+<p>“Drizzt,” Mẫu Tộc Trưởng Malice thều thào. “Tên đứa trẻ là Drizzt!”</p>
+
+<p>Briza siết chặt cán dao và bắt đầu nghi lễ. “Nữ Hoàng Nhện, xin hãy nhận lấy hài nhi này,” ả mở lời. Ả vung cao con dao găm chuẩn bị đâm xuống. “Drizzt Do'Urden, chúng con xin dâng lên Người để đền đáp cho chiến thắng vinh quang—”</p>
+
+<p>“Dừng lại!” Maya gọi lớn từ bên rìa căn phòng. Sự liên kết tâm trí giữa ả với anh trai Nalfein vừa đột ngột đứt đoạn. Điều đó chỉ có thể mang một ý nghĩa duy nhất. “Nalfein đã chết,” ả tuyên bố. “Đứa bé không còn là đứa con trai thứ ba còn sống nữa.”</p>
+
+<p>Vierna tò mò liếc nhìn em gái. Vào đúng khoảnh khắc Maya cảm nhận được cái chết của Nalfein, Vierna — người đang liên kết với Dinin — lại cảm nhận được một làn sóng cảm xúc dâng trào mãnh liệt. Niềm hân hoan ư? Vierna đưa một ngón tay thon dài lên đôi môi mím chặt, tự hỏi liệu Dinin đã thực hiện trót lọt vụ ám sát hay chưa.</p>
+
+<p>Briza vẫn giữ nguyên con dao hình nhện lơ lửng trên ngực đứa bé, vẫn khao khát được dâng sinh linh này cho Lolth.</p>
+
+<p>“Chúng ta đã hứa dâng cho Nữ Hoàng Nhện đứa con trai thứ ba còn sống,” Maya cảnh báo. “Và điều đó đã được thực hiện rồi.”</p>
+
+<p>“Nhưng không phải dưới dạng hiến tế,” Briza cãi lại.</p>
+
+<p>Vierna nhún vai, tỏ vẻ lúng túng. “Nếu Lolth đã chấp nhận Nalfein, nghĩa là lễ vật đã được dâng lên. Dâng thêm một đứa nữa có thể sẽ chọc giận Nữ Hoàng Nhện đấy.”</p>
+
+<p>“Nhưng không dâng thứ chúng ta đã hứa thì còn tồi tệ hơn nhiều!” Briza khăng khăng.</p>
+
+<p>“Vậy thì kết liễu đi,” Maya nói.</p>
+
+<p>Briza siết chặt con dao găm trong tay và lại bắt đầu nghi lễ.</p>
+
+<p>“Dừng tay lại,” Mẫu Tộc Trưởng Malice ra lệnh, gắng gượng chống người ngồi dậy trên ghế. “Lolth đã hài lòng; chiến thắng đã thuộc về chúng ta. Vậy thì hãy chào đón em trai các con, thành viên mới nhất của Gia tộc Do'Urden.”</p>
+
+<p>“Chỉ là một đứa con trai,” Briza buông lời đầy ghê tởm, quay gót bỏ đi khỏi bức tượng và đứa trẻ.</p>
+
+<p>“Lần sau ta sẽ làm tốt hơn,” Mẫu Tộc Trưởng Malice khẽ cười, dù trong lòng bà cũng tự hỏi liệu có còn lần sau hay không. Bà đã sắp bước sang cuối thế kỷ thứ năm của cuộc đời, mà người drow — ngay cả khi còn trẻ — vốn chẳng phải giống loài sinh sôi nảy nở gì. Briza được Malice sinh ra ở độ tuổi trẻ trung là một trăm, nhưng suốt gần bốn thế kỷ kể từ đó, Malice chỉ sinh thêm được năm người con nữa. Ngay cả đứa bé này, Drizzt, cũng là một điều bất ngờ, và Malice hầu như không trông đợi mình sẽ còn thụ thai thêm lần nào nữa.</p>
+
+<p>“Thôi đủ những suy tư ấy rồi,” Malice mệt mỏi thì thầm với chính mình. “Sẽ còn rất nhiều thời gian...” Bà ngả người trở lại ghế và chìm vào những giấc mơ chập chờn nhưng ngọt ngào đầy độc ác về quyền lực ngày một lớn mạnh.</p>
+
+<hr class="scene-break">
+
+<p>Zaknafein bước qua cột đá trung tâm của khu dinh thự DeVir, tay cầm mũ trùm còn roi và kiếm đã được cài lại gọn gàng bên thắt lưng. Thỉnh thoảng lại vang lên tiếng binh khí giao tranh, rồi nhanh chóng im bặt. Gia tộc Do'Urden đã càn quét tới chiến thắng — gia tộc thứ Mười đã hạ gục gia tộc thứ Tư — và giờ đây tất cả những gì còn lại chỉ là xóa sạch dấu vết cùng nhân chứng. Một nhóm nữ tư tế cấp thấp diễu hành qua, chữa trị cho những người nhà Do'Urden bị thương và hồi sinh xác của những kẻ vượt quá khả năng cứu chữa thành xác sống, để những thi thể ấy có thể tự đi khỏi hiện trường vụ thảm sát. Trở về dinh thự Do'Urden, những thi thể chưa bị hủy hoại quá nặng sẽ được cải tử hoàn sinh và tiếp tục bị sai khiến.</p>
+
+<p>Zak quay mặt đi với một cái rùng mình rõ rệt khi đám tư tế đi từ phòng này sang phòng khác, hàng ngũ xác sống nhà Do'Urden lầm lũi lê bước phía sau họ ngày càng kéo dài thêm.</p>
+
+<p>Dù Zaknafein thấy toán người này ghê tởm đến đâu, nhóm đi ngay phía sau còn tệ hại hơn nữa. Hai nữ tư tế nhà Do'Urden dẫn đầu một toán binh sĩ lùng sục khắp công trình, sử dụng ma pháp dò tìm để phát hiện nơi ẩn náu của những người nhà DeVir còn sống sót. Một ả dừng lại giữa hành lang chỉ cách Zak vài bước, đôi mắt hướng vào bên trong khi cảm nhận làn sóng phản hồi từ câu thần chú. Ả duỗi thẳng những ngón tay ra phía trước, vạch một đường chậm rãi như một chiếc que dò ma quái hướng về phía da thịt người drow.</p>
+
+<p>“Trong kia!” ả tuyên bố, chỉ vào một tấm ván ở chân tường. Đám binh sĩ liền nhào tới như một bầy sói đói và xé toạc cánh cửa bí mật. Bên trong hốc tường ẩn giấu ấy là lũ trẻ con của Gia tộc DeVir đang co cụm lại với nhau. Chúng là quý tộc, không phải thường dân, nên không thể để sống.</p>
+
+<p>Zak rảo bước nhanh hơn để rời xa cảnh tượng đó, nhưng ông vẫn nghe rõ mồn một tiếng thét bất lực của lũ trẻ khi đám binh sĩ Do'Urden khát máu hoàn thành công việc của chúng. Zak thấy mình đã bắt đầu chạy. Ông lao vọt qua một khúc cua hành lang, suýt chút nữa đâm sầm vào Dinin và Rizzen.</p>
+
+<p>“Nalfein chết rồi,” Rizzen lạnh lùng tuyên bố.</p>
+
+<p>Zak lập tức ném cái nhìn đầy nghi ngờ về phía cậu con trai nhỏ của nhà Do'Urden.</p>
+
+<p>“Ta đã giết tên lính DeVir gây ra chuyện đó rồi,” Dinin cam đoan với ông, thậm chí chẳng buồn che giấu nụ cười ngạo mạn.</p>
+
+<p>Zak đã sống gần bốn thế kỷ, và ông chắc chắn chẳng hề mù mờ về bản chất của giống loài đầy tham vọng này. Hai vị công tử anh em đã tiến vào theo thế phòng thủ ở phía sau đội hình, với cả một bức tường binh sĩ Do'Urden ngăn cách giữa họ và kẻ địch. Vào lúc họ thực sự chạm trán một người drow không thuộc gia tộc mình, phần lớn binh sĩ sống sót của nhà DeVir đã quay sang đầu hàng Gia tộc Do'Urden rồi. Zak ngờ rằng cả hai anh em nhà Do'Urden thậm chí còn chưa hề giao chiến với bất kỳ kẻ nào thuộc nhà DeVir.</p>
+
+<p>“Tin về cuộc tàn sát trong phòng cầu nguyện đã lan khắp hàng ngũ rồi,” Rizzen nói với vị Bậc Thầy Vũ Khí. “Ngươi đã thể hiện sự xuất sắc như thường lệ — đúng như những gì chúng ta vẫn trông đợi.”</p>
+
+<p>Zak lườm vị Phu Quân một cái đầy khinh bỉ rồi tiếp tục sải bước, đi xuống qua cánh cổng chính của công trình, vượt ra khỏi vùng bóng tối cùng sự câm lặng ma thuật để bước vào buổi bình minh tăm tối của Menzoberranzan. Rizzen chỉ là người tình hiện tại của Mẫu Tộc Trưởng Malice trong một danh sách dài những kẻ đi trước, chẳng hơn chẳng kém. Khi Malice chán gã, bà ta sẽ hoặc giáng gã trở lại hàng ngũ lính tráng thường dân, tước đoạt họ Do'Urden cùng mọi đặc quyền đi kèm, hoặc thủ tiêu gã luôn. Zak chẳng nợ gã chút tôn trọng nào.</p>
+
+<p>Zak tiến ra ngoài hàng rào nấm, tìm tới một điểm cao nhất có thể rồi gieo mình xuống đất. Vài khoảnh khắc sau, ông kinh ngạc dõi theo đoàn quân của nhà Do'Urden — gồm Phu Quân và con trai, binh sĩ và các tư tế, cùng hàng dài chậm chạp gồm hai tá xác sống drow — lục tục kéo nhau trở về nhà. Họ đã mất và bỏ lại gần như toàn bộ đám nô lệ tốt thí trong cuộc tấn công, nhưng đoàn người rời khỏi đống đổ nát của Gia tộc DeVir lại còn dài hơn cả đoàn người kéo tới hồi đầu đêm. Số nô lệ đã được bù đắp gấp đôi bằng đám nô lệ bắt được từ nhà DeVir, và hơn năm mươi binh sĩ thường dân của DeVir, thể hiện lòng trung thành điển hình của người drow, đã tự nguyện gia nhập phe tấn công. Những tên drow phản bội này sẽ bị thẩm vấn — thẩm vấn bằng ma thuật — bởi các nữ tư tế nhà Do'Urden để đảm bảo lòng thành của chúng.</p>
+
+<p>Zak biết chắc cả lũ rồi sẽ vượt qua bài kiểm tra chẳng sót một tên. Người drow là những sinh vật của sự sinh tồn, chứ không phải của nguyên tắc. Đám binh sĩ ấy sẽ được cấp danh tính mới và bị giữ kín bên trong khuôn viên nhà Do'Urden suốt vài tháng, cho tới khi sự sụp đổ của Gia tộc DeVir trở thành một câu chuyện cũ rích bị lãng quên.</p>
+
+<p>Zak không đi theo ngay. Thay vào đó, ông băng qua những hàng cây nấm và tìm thấy một thung lũng nhỏ khuất nẻo, nơi ông thả phịch người xuống một thảm rêu rồi ngước mắt nhìn lên bóng tối vĩnh cửu của vòm hang — cũng là bóng tối vĩnh cửu của cuộc đời ông.</p>
+
+<p>Lẽ ra lúc này ông nên giữ im lặng cho khôn ngoan; ông đang là kẻ xâm nhập giữa khu vực quyền lực nhất của thành phố rộng lớn này. Ông nghĩ tới những kẻ có thể đang chứng kiến lời mình nói — chính những Tiên Hắc Ám đã đứng xem Gia tộc DeVir sụp đổ và tận hưởng cảnh tượng ấy một cách trọn vẹn. Trước hành vi tàn độc và cuộc tàn sát mà đêm nay vừa chứng kiến, Zak không thể kìm nén cảm xúc của mình được nữa. Lời ai oán của ông bật ra như một lời khẩn cầu gửi tới một vị thần nào đó vượt ngoài tầm hiểu biết của ông.</p>
+
+<p>“Nơi này là chốn nào mà lại là thế giới của ta; vòng xoáy đen tối nào đã giam cầm linh hồn ta trong hình hài này?” ông thì thầm lời phủ nhận đầy phẫn uất vốn luôn là một phần trong con người ông. “Dưới ánh sáng, ta thấy da mình đen tuyền; trong bóng tối, nó rực sáng màu trắng trong sức nóng của cơn thịnh nộ mà ta chẳng thể nào xua tan.</p>
+
+<p>“Ước gì ta có đủ can đảm để rời bỏ — rời bỏ chốn này hay cuộc đời này — hoặc công khai đứng lên chống lại sự sai trái đang làm nên thế giới của chính đồng loại ta. Để tìm kiếm một sự tồn tại không đi ngược lại những gì ta tin tưởng, và những gì ta hằng trân quý rằng đức tin chính là chân lý.</p>
+
+<p>“Người ta gọi ta là Zaknafein Do'Urden, nhưng ta không phải là một drow, cả bằng lựa chọn lẫn bằng hành động. Vậy thì cứ để chúng phát hiện ra bản chất thực sự của ta đi. Cứ để chúng trút cơn thịnh nộ lên đôi vai già nua vốn đã trĩu nặng bởi sự tuyệt vọng của Menzoberranzan này.”</p>
+
+<p>Bất chấp mọi hậu quả, vị Bậc Thầy Vũ Khí đứng bật dậy và gào lớn: “Menzoberranzan, ngươi là thứ địa ngục gì thế này?”</p>
+
+<p>Một lát sau, khi chẳng có lời đáp nào vọng lại từ thành phố im lìm, Zak co duỗi những thớ cơ mệt mỏi để xua nốt hơi lạnh còn sót lại từ cây đũa phép của Briza. Ông tìm thấy chút an ủi khi vỗ nhẹ lên chiếc roi đeo bên thắt lưng — thứ vũ khí vừa giật phăng chiếc lưỡi khỏi miệng một vị Mẫu Tộc Trưởng.</p>
+        </div>
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+          <a class="nav-btn nav-prev" href="#chapter-1">← Chương 1: Menzoberranzan</a>
+          <a class="nav-btn nav-next" href="#chapter-3">Chương 3: Đôi Mắt Trẻ Thơ →</a>
+        </nav>
+      </article>
+        
+
+      <article id="chapter-3" class="ebook-section kind-chapter" data-title="Chương 3: Đôi Mắt Trẻ Thơ">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">Chương 3</div>
+          <h2 class="chapter-title">Đôi Mắt Trẻ Thơ</h2>
+          <div class="chapter-original">Chapter 3: The Eyes of a Child · ~26 phút đọc</div>
+          <div class="chapter-ornament" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+        <div class="chapter-body">
+          <p>Masoj, gã học việc trẻ tuổi — mà ở giai đoạn này trên con đường tu luyện pháp thuật thì chẳng khác gì một tên hầu quét dọn — tì tay lên cán chổi, dõi mắt nhìn Alton DeVir bước qua cánh cửa tiến vào gian phòng cao nhất trên đỉnh ngọn tháp nhọn. Masoj suýt nữa thì thấy thương hại cho kẻ học trò kia, khi hắn phải bước vào đối mặt với Kẻ Vô Diện.</p>
+
+<p>Thế nhưng Masoj cũng thấy phấn khích chẳng kém, bởi gã biết màn pháo hoa sắp bùng nổ giữa Alton và vị sư phụ vô diện hẳn sẽ đáng xem lắm đây. Gã lại cúi xuống quét tiếp, lấy cây chổi làm cái cớ để tiến sâu hơn dọc theo đường cong mặt sàn căn phòng, áp sát cánh cửa hơn nữa.</p>
+
+<hr class="scene-break">
+
+<p>“Ngài cho gọi con đến, thưa Sư phụ Kẻ Vô Diện,” Alton DeVir cất tiếng nhắc lại, một tay giơ lên che trước mặt, đôi mắt nheo tít lại chống chọi với ánh sáng chói lòa tỏa ra từ ba ngọn nến đang cháy trong phòng. Alton đứng ngay bên trong cánh cửa căn phòng mờ tối, bồn chồn đổi trụ hết từ chân này sang chân khác.</p>
+
+<p>Còng lưng ở phía bên kia phòng, Kẻ Vô Diện vẫn quay lưng về phía gã trai trẻ nhà DeVir. <em>Tốt nhất là nên kết liễu cho gọn gàng,</em> vị sư phụ tự nhủ. Tuy nhiên, lão biết rõ rằng câu thần chú mình đang chuẩn bị sẽ lấy mạng Alton trước khi gã học trò kịp biết về số phận của gia tộc mình, trước khi Kẻ Vô Diện kịp hoàn thành trọn vẹn những chỉ thị cuối cùng của Dinin Do'Urden. Cái giá đánh cược quá lớn. Tốt nhất là nên kết liễu cho gọn gàng.</p>
+
+<p>“Ngài...” Alton định lên tiếng lần nữa, nhưng rồi thận trọng nuốt lại lời nói và cố gắng phân tích tình cảnh trước mắt. Thật khác thường khi bị triệu tập đến tư thất của một vị sư phụ Học Viện ngay cả trước lúc các buổi học trong ngày bắt đầu.</p>
+
+<p>Lúc mới nhận được lệnh triệu tập, Alton đã nơm nớp lo sợ rằng bằng cách nào đó mình đã trượt một bài học. Ở Sorcere, đó có thể là một sai lầm chí mạng. Alton đã rất gần ngày tốt nghiệp, nhưng chỉ một ánh mắt khinh miệt từ một vị sư phụ duy nhất cũng đủ để đặt dấu chấm hết cho tất cả.</p>
+
+<p>Hắn vốn học rất khá trong các tiết của Kẻ Vô Diện, thậm chí còn từng tin rằng vị sư phụ bí ẩn này có phần ưu ái mình. Lẽ nào lần triệu tập này chỉ đơn thuần là một lời chúc mừng xã giao cho lễ tốt nghiệp sắp tới? Không thể nào, Alton nhận ra dù trong lòng vẫn le lói hy vọng. Các sư phụ của Học Viện drow hiếm khi nào chúc mừng học trò.</p>
+
+<p>Rồi Alton nghe thấy tiếng tụng niệm khe khẽ và nhận ra vị sư phụ đang thi triển một câu thần chú. Một hồi chuông cảnh báo réo vang dữ dội trong đầu hắn; có điều gì đó trong toàn bộ tình huống này hoàn toàn trái ngược với những quy tắc nghiêm ngặt của Học Viện. Alton đứng tấn vững chắc, căng cứng các thớ cơ, tuân theo câu châm ngôn đã được khắc sâu vào tâm trí mọi học trò tại Học Viện, nguyên tắc giúp các Tiên Hắc Ám sống sót trong một xã hội tôn sùng sự hỗn mang đến tột độ: <em>Hãy luôn sẵn sàng.</em></p>
+
+<hr class="scene-break">
+
+<p>Cánh cửa nổ tung ngay trước mặt gã, trút xuống căn phòng một cơn mưa mảnh đá vụn và hất văng Masoj đập lưng vào tường. Gã thấy màn trình diễn này hoàn toàn xứng đáng với cả sự phiền toái lẫn vết bầm mới trên vai, khi Alton DeVir lồm cồm bò vọt ra khỏi căn phòng. Lưng và cánh tay trái của gã học trò kéo theo từng làn khói mỏng, còn trên khuôn mặt vị quý tộc nhà DeVir hằn lên vẻ kinh hoàng và đau đớn tuyệt mỹ nhất mà Masoj từng được chiêm ngưỡng.</p>
+
+<p>Alton ngã sấp xuống sàn rồi đạp chân lăn tròn, tuyệt vọng tìm cách kéo giãn khoảng cách giữa mình và vị sư phụ khát máu kia. Hắn lăn xuống dọc theo vòng cung dốc thoải của mặt sàn và lao qua cánh cửa dẫn xuống gian phòng thấp hơn ngay đúng lúc Kẻ Vô Diện xuất hiện nơi khung cửa vỡ nát.</p>
+
+<p>Vị sư phụ dừng lại, nhổ toẹt một lời nguyền rủa cú đánh hụt của mình, đồng thời cân nhắc cách tốt nhất để thay cánh cửa mới. “Dọn sạch đi!” lão quát Masoj, lúc này đã lại ung dung tì hai tay lên đầu cán chổi, cằm gác lên mu bàn tay.</p>
+
+<p>Masoj ngoan ngoãn cúi đầu xuống, bắt đầu quét những mảnh đá vỡ. Thế nhưng, ngay khi Kẻ Vô Diện sải bước lướt qua, gã ngước mắt lên và thận trọng bám theo sau vị sư phụ.</p>
+
+<p>Alton làm sao có thể thoát được, và vở kịch này thì quá hay để có thể bỏ lỡ.</p>
+
+<hr class="scene-break">
+
+<p>Gian phòng thứ ba, thư viện riêng của Kẻ Vô Diện, là nơi sáng nhất trong bốn gian phòng của ngọn tháp nhọn, với hàng chục ngọn nến cháy sáng rực trên mỗi bức tường.</p>
+
+<p>“Chết tiệt cái thứ ánh sáng này!” Alton rít lên, loạng choạng băng qua màn sáng nhòe nhoẹt đến hoa mắt để tiến về phía cánh cửa dẫn tới tiền sảnh của Kẻ Vô Diện, gian phòng thấp nhất trong khu tư thất của vị sư phụ. Nếu hắn có thể thoát khỏi ngọn tháp nhọn này, ra ngoài tòa tháp để tới sân trong của Học Viện, biết đâu hắn có thể lật ngược thế cờ trước vị sư phụ.</p>
+
+<p>Thế giới của Alton vẫn là bóng tối của Menzoberranzan, còn Kẻ Vô Diện, kẻ đã trải qua bao nhiêu thập kỷ dưới ánh nến của Sorcere, đã quen với việc dùng đôi mắt nhìn theo sắc độ của ánh sáng thay vì nhiệt lượng.</p>
+
+<p>Tiền sảnh ngổn ngang ghế và rương hòm, nhưng ở đó chỉ có duy nhất một ngọn nến đang cháy, và Alton có thể nhìn đủ rõ để né tránh hoặc nhảy vọt qua mọi chướng ngại vật. Hắn lao tới cánh cửa và chụp lấy tay nắm nặng trịch. Tay nắm xoay khá dễ dàng, nhưng khi Alton dồn vai húc tới, cánh cửa không hề nhúc nhích, và một luồng năng lượng xanh lam lấp lánh bùng lên hất văng hắn ngã ngửa ra sàn.</p>
+
+<p>“Nguyền rủa cái nơi này,” Alton nhổ nước bọt. Cánh cửa đã bị phong ấn bằng phép thuật. Hắn biết một câu thần chú để mở những cánh cửa yểm bùa như vậy, nhưng nghi ngờ liệu pháp thuật của mình có đủ mạnh để hóa giải bùa chú của một bậc sư phụ hay không. Trong cơn vội vã và sợ hãi, những câu từ của bùa chú trôi lơ lửng qua tâm trí Alton thành một mớ hỗn độn không sao giải mã nổi.</p>
+
+<p>“Đừng chạy nữa, DeVir,” tiếng gọi của Kẻ Vô Diện vọng lại từ gian phòng trước. “Ngươi chỉ tự kéo dài nỗi thống khổ của mình thôi!”</p>
+
+<p>“Nguyền rủa cả ngươi nữa,” Alton lầm bầm đáp trả. Hắn quên phắt câu thần chú ngu ngốc kia đi; hắn sẽ chẳng bao giờ nhớ ra kịp lúc. Hắn đảo mắt nhìn quanh căn phòng tìm một lối thoát khác.</p>
+
+<p>Đôi mắt hắn bắt gặp một vật gì đó khác thường nằm lưng chừng trên bức tường bên, trong khoảng trống giữa hai chiếc tủ lớn. Alton lùi vội lại vài bước để tìm góc nhìn rõ hơn, nhưng lại rơi vào vùng phủ sáng của ngọn nến, ngay trong trường nhìn đầy đánh lừa nơi đôi mắt hắn đồng thời cảm nhận cả nhiệt lượng lẫn ánh sáng.</p>
+
+<p>Hắn chỉ có thể nhận ra rằng mảng tường này phát ra một quầng sáng đồng đều trong quang phổ nhiệt, và sắc thái của nó có chút khác biệt tinh tế so với đá của những bức tường xung quanh. Một cánh cửa khác chăng? Alton chỉ biết cầu mong phán đoán của mình là đúng. Hắn lao trở lại giữa phòng, đứng đối diện trực tiếp với vật thể ấy, và ép đôi mắt mình rời khỏi quang phổ hồng ngoại, quay hoàn toàn về với thế giới của ánh sáng.</p>
+
+<p>Khi đôi mắt hắn dần thích nghi, thứ hiện ra trước tầm nhìn khiến chàng trai trẻ nhà DeVir vừa giật mình vừa bối rối. Hắn chẳng thấy cánh cửa nào, cũng chẳng có lối mở nào dẫn tới một gian phòng khác phía sau. Thứ hắn đang nhìn thấy là hình ảnh phản chiếu của chính mình, cùng một phần căn phòng nơi hắn đang đứng. Trong suốt năm mươi lăm năm cuộc đời, Alton chưa từng chứng kiến cảnh tượng nào như thế, nhưng hắn từng nghe các sư phụ ở Sorcere nhắc đến những món đồ này. Đó là một tấm gương.</p>
+
+<p>Một chuyển động nơi khung cửa phía trên nhắc nhở Alton rằng Kẻ Vô Diện đã áp sát ngay sau lưng. Hắn không thể chần chừ mà cân nhắc thêm nữa. Hắn cúi gằm đầu xuống rồi lao thẳng về phía tấm gương.</p>
+
+<p>Biết đâu đó là một cánh cổng dịch chuyển tới một khu vực khác trong thành phố, biết đâu đó chỉ là một cánh cửa đơn thuần dẫn sang căn phòng bên cạnh. Hoặc biết đâu, trong vài giây tuyệt vọng ấy Alton dám liều lĩnh tưởng tượng, đây là một cánh cổng liên diện nào đó sẽ đưa hắn tới một cõi tồn tại xa lạ và chưa từng được biết đến!</p>
+
+<p>Hắn cảm thấy luồng phấn khích râm ran của cuộc phiêu lưu kéo mình lao tới gần món đồ kỳ diệu ấy — để rồi ngay sau đó, hắn chỉ còn cảm nhận được cú va đập, tiếng kính vỡ tan tành, và bức tường đá cứng nhắc không hề lay chuyển phía sau.</p>
+
+<p>Có lẽ nó chỉ đơn thuần là một tấm gương mà thôi.</p>
+
+<hr class="scene-break">
+
+<p>“Nhìn đôi mắt nó kìa,” Vierna thì thầm với Maya khi hai chị em săm soi thành viên mới nhất của Gia tộc Do'Urden.</p>
+
+<p>Đôi mắt của đứa trẻ quả thực kỳ lạ vô cùng. Dù mới lọt lòng chưa đầy một giờ, con ngươi trong đôi mắt nó đã đảo qua đảo lại đầy hiếu kỳ. Trong khi chúng vẫn ánh lên thứ ánh sáng rực rỡ thường thấy của đôi mắt nhìn trong quang phổ hồng ngoại, sắc đỏ quen thuộc ấy lại pha lẫn một ánh xanh lam, tạo nên một màu tím biếc.</p>
+
+<p>“Bị mù sao?” Maya thắc mắc. “Có lẽ đứa này vẫn sẽ bị hiến tế cho Nữ Hoàng Nhện thôi.”</p>
+
+<p>Briza lo lắng ngoái lại nhìn họ. Tiên Hắc Ám không bao giờ cho phép những đứa trẻ mang bất kỳ khiếm khuyết thể chất nào được sống sót.</p>
+
+<p>“Không phải mù,” Vierna đáp, khua bàn tay qua trước mặt đứa bé và liếc hai người chị em háo hức kia bằng ánh mắt giận dữ. “Nó nhìn theo ngón tay ta đấy.”</p>
+
+<p>Maya thấy Vierna nói đúng. Nàng cúi sát hơn về phía đứa trẻ sơ sinh, nghiên cứu khuôn mặt và đôi mắt kỳ dị của nó. “Ngươi nhìn thấy gì thế, Drizzt Do'Urden?” nàng khẽ hỏi, không phải vì dịu dàng với đứa bé, mà để khỏi làm phiền mẫu thân đang nghỉ ngơi trên chiếc ghế đặt ở đầu bức tượng nhện. “Ngươi nhìn thấy điều gì mà tất cả chúng ta không thể thấy?”</p>
+
+<hr class="scene-break">
+
+<p>Mảnh kính vỡ kêu lạo xạo dưới thân Alton, cứa sâu thêm những vết thương khi hắn dồn trọng lượng cố gượng đứng dậy. <em>Có ích gì đâu cơ chứ?</em> hắn nghĩ. “Tấm gương của ta!” hắn nghe tiếng Kẻ Vô Diện rên rỉ, và ngước lên thấy vị sư phụ giận dữ đang sừng sững ngay trên đầu mình.</p>
+
+<p>Trong mắt Alton, lão ta sao mà khổng lồ đến thế! Vĩ đại và quyền năng biết bao, che khuất hoàn toàn ánh nến khỏi hốc tường nhỏ giữa hai chiếc tủ, dáng hình lão trong mắt kẻ nạn nhân bất lực dường như phóng đại lên gấp mười lần chỉ riêng bởi ý nghĩa khủng khiếp từ sự hiện diện của lão.</p>
+
+<p>Rồi Alton cảm thấy một thứ chất nhầy nhụa rơi lơ lửng xuống quanh mình, những dải tơ rời bám chặt dính dấp lên hai chiếc tủ, lên bức tường, và lên chính Alton. Gã trai trẻ nhà DeVir cố bật dậy và lăn tránh đi, nhưng câu thần chú của Kẻ Vô Diện đã ghim chặt lấy hắn, giam cầm hắn chẳng khác nào một con ruồi dirgit mắc kẹt trong những sợi tơ của tổ nhện.</p>
+
+<p>“Đầu tiên là cánh cửa của ta,” Kẻ Vô Diện gầm gừ với hắn, “và giờ đến thứ này, tấm gương của ta! Ngươi có biết ta đã phải chịu bao nhiêu khổ nhọc mới có được món bảo vật hiếm có như thế không?”</p>
+
+<p>Alton lắc đầu từ bên này sang bên kia, không phải để trả lời, mà để giải thoát ít nhất là khuôn mặt mình khỏi thứ chất kết dính kia.</p>
+
+<p>“Sao ngươi không đứng yên đi để mọi chuyện được kết thúc cho gọn gàng?” Kẻ Vô Diện gào lên, ghê tởm đến tột độ.</p>
+
+<p>“Tại sao?” Alton nói ngọng nghịu, phun vài sợi tơ khỏi đôi môi mỏng. “Tại sao ngài lại muốn giết con?”</p>
+
+<p>“Vì ngươi đã làm vỡ tấm gương của ta!” Kẻ Vô Diện đáp trả ngay lập tức.</p>
+
+<p>Tất nhiên điều đó chẳng hợp lý chút nào — tấm gương chỉ bị đập vỡ sau cuộc tấn công ban đầu — nhưng với vị sư phụ này, Alton thầm nghĩ, đâu cần phải có lý lẽ. Alton biết tình cảnh của mình đã vô vọng, nhưng hắn vẫn tiếp tục nỗ lực thuyết phục đối thủ.</p>
+
+<p>“Ngài biết gia tộc của con, Gia tộc DeVir,” hắn nói đầy phẫn nộ, “đứng thứ tư trong thành phố này. Mẫu Tộc Trưởng Ginafae sẽ không hài lòng đâu. Một Đại Tư Tế luôn có cách để tìm ra sự thật của những chuyện thế này!”</p>
+
+<p>“Gia tộc DeVir sao?” Kẻ Vô Diện bật cười. Có lẽ những màn tra tấn mà Dinin Do'Urden yêu cầu rốt cuộc lại hoàn toàn thích đáng. Alton đã làm vỡ tấm gương của lão kia mà!</p>
+
+<p>“Gia tộc thứ tư!” Alton rít lên.</p>
+
+<p>“Thằng nhãi ngu xuẩn,” Kẻ Vô Diện cười khanh khách. “Gia tộc DeVir không còn tồn tại nữa rồi — không phải thứ tư, chẳng phải thứ năm mươi tư, chẳng còn gì hết.”</p>
+
+<p>Alton sụp xuống, dù mạng tơ vẫn cố hết sức giữ thân thể hắn đứng thẳng. Vị sư phụ này đang lảm nhảm cái quái gì vậy?</p>
+
+<p>“Bọn chúng chết sạch rồi,” Kẻ Vô Diện chế nhạo. “Mẫu Tộc Trưởng Ginafae hôm nay đã được chiêm ngưỡng Lolth rõ ràng hơn bao giờ hết.” Vẻ kinh hoàng trên gương mặt Alton khiến vị sư phụ dị dạng thích thú ra mặt. “Chết sạch cả rồi,” lão gầm gừ thêm lần nữa. “Ngoại trừ tên Alton tội nghiệp, kẻ vẫn còn sống để nghe về tai họa của gia tộc mình. Sai sót đó sẽ được sửa chữa ngay bây giờ!” Kẻ Vô Diện giơ hai tay lên chuẩn bị thi triển thần chú.</p>
+
+<p>“Kẻ nào?” Alton kêu lên.</p>
+
+<p>Kẻ Vô Diện khựng lại, dường như chưa hiểu ý.</p>
+
+<p>“Gia tộc nào đã làm chuyện này?” gã học trò sắp chết gặng hỏi rõ hơn. “Hay liên minh gia tộc nào đã hạ bệ DeVir?”</p>
+
+<p>“À, ngươi đáng được biết chứ,” Kẻ Vô Diện đáp, hiển nhiên đang tận hưởng tình cảnh này. “Ta cho rằng đó là quyền lợi của ngươi trước khi xuống cõi chết đoàn tụ với thân tộc.” Một nụ cười ngoác rộng ngang khe hở nơi đôi môi lão từng hiện hữu.</p>
+
+<p>“Nhưng ngươi lại làm vỡ tấm gương của ta!” vị sư phụ gầm lên. “Chết đi, thằng nhãi ngu ngốc, ngu xuẩn! Tự đi mà tìm câu trả lời!”</p>
+
+<p>Ngực Kẻ Vô Diện đột ngột ưỡn giật ra, rồi lão run rẩy lên cơn co giật, lảm nhảm những lời nguyền rủa bằng một thứ ngôn ngữ vượt xa tầm hiểu biết của gã học trò đang kinh hãi. <em>Vị sư phụ dị dạng này đã chuẩn bị thứ tà thuật ghê tởm gì dành cho hắn vậy, một thứ phép thuật đê tiện đến mức lời tụng niệm vang lên bằng một ngôn ngữ bí ẩn hoàn toàn xa lạ với đôi tai thông tuệ của Alton, tà ác không sao kể xiết đến nỗi từng âm tiết như giật tung khỏi tầm kiểm soát của chính người thi triển?</em> Rồi Kẻ Vô Diện đổ ập người về phía trước xuống sàn và tắt thở.</p>
+
+<p>Choáng váng, Alton dõi mắt dọc theo nếp mũ trùm của vị sư phụ xuống tận lưng lão — tới đuôi một mũi phi tiêu đang cắm phập ở đó. Alton nhìn chằm chằm vào thứ vũ khí tẩm độc vẫn còn rung bần bật sau cú ngã của thi thể, rồi ngước ánh nhìn lên giữa phòng, nơi tên hầu quét dọn trẻ tuổi đang đứng thản nhiên.</p>
+
+<p>“Vũ khí tốt đấy, Kẻ Vô Diện!” Masoj cười tươi rói, xoay xoay trong tay một cây nỏ hai tay chế tác tinh xảo. Gã ném cho Alton một nụ cười quỷ quyệt rồi lắp thêm một mũi phi tiêu nữa.</p>
+
+<hr class="scene-break">
+
+<p>Mẫu Tộc Trưởng Malice tự nhấc mình khỏi chiếc ghế và dồn ý chí đứng thẳng dậy. “Tránh ra!” bà quát các con gái.</p>
+
+<p>Maya và Vierna vội vã lùi khỏi bức tượng nhện và đứa bé.</p>
+
+<p>“Hãy nhìn đôi mắt nó xem, thưa Mẫu Tộc Trưởng,” Vierna đánh bạo lên tiếng. “Chúng thật kỳ lạ.”</p>
+
+<p>Mẫu Tộc Trưởng Malice quan sát đứa trẻ. Mọi thứ đều có vẻ ổn thỏa, và đó cũng là điều may mắn, bởi Nalfein, Trưởng Nam của Gia tộc Do'Urden, đã chết, và thằng bé này, Drizzt, sẽ phải gánh vác nhiệm vụ nặng nề là thay thế đứa con trai giá trị kia.</p>
+
+<p>“Đôi mắt nó,” Vierna nhắc lại lần nữa.</p>
+
+<p>Mẫu Tộc Trưởng lườm nàng bằng một ánh nhìn đầy nọc độc, nhưng vẫn cúi thấp xuống xem chuyện gì mà om sòm đến thế.</p>
+
+<p>“Màu tím?” Malice thốt lên kinh ngạc. Bà chưa từng nghe thấy chuyện như vậy bao giờ.</p>
+
+<p>“Nó không bị mù đâu,” Maya vội vàng xen vào khi thấy vẻ khinh miệt đang lan rộng trên gương mặt mẫu thân.</p>
+
+<p>“Lấy cây nến lại đây,” Mẫu Tộc Trưởng Malice ra lệnh. “Để xem đôi mắt này trông ra sao trong thế giới của ánh sáng.”</p>
+
+<p>Maya và Vierna theo phản xạ liền hướng về phía chiếc tủ thiêng, nhưng Briza đã chặn họ lại. “Chỉ Đại Tư Tế mới được phép chạm vào thánh vật,” ả nhắc nhở bằng một giọng điệu mang nặng hàm ý đe dọa. Ả kiêu ngạo xoay người, thò tay vào tủ và lấy ra một cây nến đỏ đã cháy dở một nửa. Các nữ tư tế vội che mắt lại, còn Mẫu Tộc Trưởng Malice thận trọng đặt một bàn tay lên mặt đứa bé khi Briza châm lửa cho cây nến thiêng. Nó chỉ tỏa ra một ngọn lửa nhỏ xíu, nhưng đối với đôi mắt người drow thì đó lại là một sự xâm nhập chói lòa.</p>
+
+<p>“Đem lại đây,” Mẫu Tộc Trưởng Malice nói sau vài khoảnh khắc để mắt thích nghi. Briza đưa cây nến lại gần Drizzt, còn Malice từ từ trượt bàn tay mình ra.</p>
+
+<p>“Nó không khóc kìa,” Briza nhận xét, kinh ngạc khi thấy đứa trẻ sơ sinh có thể lặng lẽ đón nhận thứ ánh sáng chói buốt như thế.</p>
+
+<p>“Lại màu tím,” Mẫu Tộc Trưởng thì thầm, chẳng thèm để tâm đến lời lải nhải của con gái. “Ở cả hai thế giới, mắt đứa trẻ này đều có màu tím.”</p>
+
+<p>Vierna khẽ hít một hơi rõ tiếng khi nàng nhìn lại đứa em trai bé bỏng cùng đôi mắt màu hoa oải hương đầy mê hoặc của nó.</p>
+
+<p>“Nó là em trai ngươi đấy,” Mẫu Tộc Trưởng Malice nhắc nhở, coi tiếng hít hà của Vierna như điềm báo cho điều gì đó có thể xảy ra. “Khi nó lớn lên và đôi mắt kia nhìn thấu tim gan ngươi như thế, hãy lấy tính mạng mình ra mà ghi nhớ rằng nó là em trai ngươi.”</p>
+
+<p>Vierna quay mặt đi, suýt chút nữa đã buột miệng nói ra một câu đáp trả mà nàng sẽ phải hối hận. Những cuộc phiêu lưu tình ái của Mẫu Tộc Trưởng Malice với gần như mọi nam chiến binh của Gia tộc Do'Urden — cùng biết bao kẻ khác mà vị Mẫu Tộc Trưởng quyến rũ ấy lén lút lôi kéo từ các gia tộc khác — gần như đã trở thành huyền thoại khắp Menzoberranzan. Bà ta có tư cách gì mà rao giảng những lời răn đe về sự thận trọng và đứng đắn cơ chứ? Vierna cắn môi, thầm cầu mong cả Briza lẫn Malice đều không đọc được suy nghĩ của nàng vào lúc ấy.</p>
+
+<p>Ở Menzoberranzan, chỉ cần nghĩ tới những lời đàm tiếu như thế về một Đại Tư Tế, bất kể đúng hay sai, cũng đủ khiến ngươi bị hành quyết trong đau đớn tột cùng.</p>
+
+<p>Đôi mắt mẫu thân nheo lại, và Vierna tưởng mình đã bị phát hiện. “Nó là việc của ngươi, hãy rèn giũa nó,” Mẫu Tộc Trưởng Malice nói với nàng.</p>
+
+<p>“Maya trẻ hơn con mà,” Vierna đánh bạo phản đối. “Con có thể đạt tới bậc Đại Tư Tế chỉ trong vài năm nữa nếu được tiếp tục chuyên tâm tu học.”</p>
+
+<p>“Hoặc chẳng bao giờ,” Mẫu Tộc Trưởng nghiêm khắc nhắc nhở. “Đưa đứa trẻ về chánh điện. Cai sữa, tập nói và dạy cho nó tất cả những gì nó cần biết để phục vụ cho xứng đáng với tư cách một tiểu hoàng tử hầu cận của Gia tộc Do'Urden.”</p>
+
+<p>“Để con lo cho nó,” Briza đề nghị, một tay vô thức trượt xuống chiếc roi đầu rắn. “Con rất thích dạy cho bọn đàn ông biết vị trí của chúng trong thế giới này.”</p>
+
+<p>Malice trừng mắt nhìn ả. “Ngươi là một Đại Tư Tế. Ngươi có những trọng trách khác quan trọng hơn việc đi tập nói cho một thằng bé.” Rồi quay sang Vierna, bà nói: “Đứa trẻ là của ngươi; đừng làm ta thất vọng trong chuyện này! Những bài học ngươi dạy cho Drizzt sẽ củng cố chính sự am hiểu của ngươi về lề thói của chúng ta. Bài tập ‘làm mẹ’ này sẽ giúp ích cho ngươi trên con đường trở thành Đại Tư Tế.” Bà để Vierna có một thoáng nhìn nhận nhiệm vụ này theo hướng tích cực hơn, rồi giọng bà lại trở nên đe dọa không thể nhầm lẫn. “Nó có thể giúp ích cho ngươi, nhưng chắc chắn cũng có thể hủy diệt ngươi đấy!”</p>
+
+<p>Vierna thở dài nhưng giữ kín suy nghĩ trong lòng. Gánh nặng mà Mẫu Tộc Trưởng Malice vừa đặt lên vai nàng sẽ ngốn phần lớn thời gian của nàng trong ít nhất mười năm tới. Vierna chẳng ưa gì viễn cảnh đó — chỉ có nàng và đứa trẻ mắt tím này suốt mười năm ròng rã. Thế nhưng, lựa chọn còn lại, cơn thịnh nộ của Mẫu Tộc Trưởng Malice Do'Urden, xem ra còn tồi tệ hơn gấp bội phần.</p>
+
+<hr class="scene-break">
+
+<p>Alton thổi bay một sợi tơ nữa khỏi miệng. “Ngươi chỉ là một thằng nhóc, một tên học việc,” hắn lắp bắp. “Tại sao ngươi lại—?”</p>
+
+<p>“Giết lão ta ư?” Masoj nói nốt câu hộ hắn. “Không phải để cứu ngươi đâu, nếu đó là điều ngươi hy vọng.” Gã nhổ nước bọt xuống thi thể Kẻ Vô Diện. “Nhìn ta xem, một hoàng tử của gia tộc thứ sáu, lại phải làm tên hầu quét dọn cho cái gã khốn nạn—”</p>
+
+<p>“Hun'ett,” Alton cắt ngang. “Gia tộc Hun'ett là gia tộc thứ sáu.”</p>
+
+<p>Gã drow trẻ tuổi đưa một ngón tay lên đôi môi mím chặt. “Khoan đã,” gã nhận xét với một nụ cười ngoác rộng dần, một nụ cười châm biếm đầy hiểm ác. “Giờ bọn ta là gia tộc thứ năm rồi chứ nhỉ, khi mà DeVir đã bị xóa sổ.”</p>
+
+<p>“Chưa đâu!” Alton gầm gừ.</p>
+
+<p>“Sắp rồi,” Masoj trấn an hắn, mân mê mũi tên nỏ.</p>
+
+<p>Alton càng sụp sâu hơn vào trong mạng tơ. Bị giết bởi một vị sư phụ đã đủ tệ rồi, nhưng nỗi nhục bị bắn hạ bởi một thằng nhóc thì...</p>
+
+<p>“Ta nghĩ mình nên cảm ơn ngươi,” Masoj nói. “Ta đã lên kế hoạch giết lão già kia từ nhiều tuần mười ngày nay rồi.”</p>
+
+<p>“Tại sao?” Alton gặng hỏi kẻ tấn công mới của mình. “Ngươi dám cả gan giết một vị sư phụ của Sorcere chỉ vì gia tộc bắt ngươi đi hầu hạ lão thôi sao?”</p>
+
+<p>“Vì lão dám khinh thường ta!” Masoj quát lên. “Bốn năm trời ta làm nô lệ cho lão, cái đồ mông đít của con sâu ăn xác thối ấy. Lau ủng cho lão. Bào chế thuốc mỡ bôi lên cái bộ mặt gớm ghiếc của lão! Vậy mà có bao giờ là đủ không? Với lão ta thì không bao giờ.” Gã lại nhổ toẹt vào xác chết rồi nói tiếp, như thể đang tự nói với chính mình nhiều hơn là với gã học trò bị trói. “Các quý tộc nuôi chí theo đuổi pháp thuật có lợi thế được rèn luyện làm học việc trước khi đến độ tuổi quy định để nhập học Sorcere.”</p>
+
+<p>“Tất nhiên rồi,” Alton nói. “Chính ta cũng từng học việc dưới trướng—”</p>
+
+<p>“Lão định chặn đường không cho ta vào Sorcere!” Masoj lải nhải, phớt lờ Alton hoàn toàn. “Lão định ép ta vào Melee-Magthere, trường võ sĩ, thay vào đó. Trường võ sĩ cơ đấy! Chỉ còn hai tuần mười ngày nữa là đến sinh nhật lần thứ hai mươi lăm của ta rồi.” Masoj ngước lên, như thể chợt nhớ ra mình không ở một mình trong phòng.</p>
+
+<p>“Ta biết mình phải giết lão,” gã tiếp tục, lần này nói thẳng với Alton. “Đúng lúc đó ngươi xuất hiện và khiến mọi thứ trở nên quá đỗi thuận tiện. Một học trò và một sư phụ giết lẫn nhau trong cuộc ẩu đả ư? Chuyện đó từng xảy ra rồi. Ai mà thèm thắc mắc chứ? Vậy nên ta nghĩ mình nên cảm ơn ngươi, Alton DeVir của Không Gia Tộc Nào Đáng Nhắc Tên,” Masoj chế giễu kèm theo một cú cúi chào thật thấp, đầy kiểu cách. “Ý ta là trước khi ta giết ngươi ấy.”</p>
+
+<p>“Khoan đã!” Alton kêu lên. “Giết ta thì ngươi được lợi gì?”</p>
+
+<p>“Bằng chứng ngoại phạm.”</p>
+
+<p>“Nhưng ngươi đã có bằng chứng ngoại phạm rồi, và chúng ta còn có thể làm nó hoàn hảo hơn nữa!”</p>
+
+<p>“Giải thích xem,” Masoj nói; quả thực gã cũng chẳng có gì phải vội vàng. Kẻ Vô Diện là một pháp sư bậc cao; đám tơ nhện này chẳng thể tan biến trong chốc lát được đâu.</p>
+
+<p>“Thả ta ra,” Alton nói đầy khẩn thiết.</p>
+
+<p>“Ngươi có thật sự ngu xuẩn như lời Kẻ Vô Diện vừa tuyên bố không thế?”</p>
+
+<p>Alton điềm tĩnh nuốt trôi lời sỉ nhục — thằng nhãi kia đang cầm cây nỏ. “Thả ta ra để ta có thể đóng giả thân phận của Kẻ Vô Diện,” hắn giải thích. “Cái chết của một vị sư phụ sẽ gây ra nghi ngờ, nhưng nếu không có vị sư phụ nào bị cho là đã chết...”</p>
+
+<p>“Thế còn cái xác này thì sao?” Masoj hỏi, đá vào thi thể.</p>
+
+<p>“Thiêu nó đi,” Alton nói, kế hoạch tuyệt vọng của hắn dần định hình rõ ràng hoàn toàn. “Cứ để nó là Alton DeVir. Gia tộc DeVir đã không còn nữa, nên sẽ chẳng có sự trả thù nào, chẳng có ai đặt câu hỏi.”</p>
+
+<p>Masoj tỏ vẻ hoài nghi.</p>
+
+<p>“Kẻ Vô Diện gần như là một kẻ ẩn dật,” Alton lập luận. “Còn ta thì sắp tốt nghiệp rồi; chắc chắn ta có thể đảm đương những công việc giảng dạy cơ bản đơn giản sau ba mươi năm tu học.”</p>
+
+<p>“Và ta được lợi gì?”</p>
+
+<p>Alton há hốc mồm, suýt chút nữa thì tự vùi mình vào mớ tơ nhện, cứ như thể câu trả lời là điều hiển nhiên. “Một vị sư phụ ở Sorcere để gọi làm thầy. Một kẻ có thể trải đường êm ả cho ngươi suốt những năm tháng tu học.”</p>
+
+<p>“Và cũng là một kẻ có thể thủ tiêu nhân chứng ngay khi có cơ hội thuận tiện nhất,” Masoj láu cá bổ sung.</p>
+
+<p>“Thế rồi ta sẽ được lợi gì chứ?” Alton vặn lại ngay. “Đi chọc giận Gia tộc Hun'ett, đứng thứ năm toàn thành phố này, trong khi ta chẳng còn gia tộc nào chống lưng sao? Không đâu, cậu Masoj trẻ tuổi ạ, ta không ngu xuẩn như Kẻ Vô Diện vẫn gọi ta đâu.”</p>
+
+<p>Masoj gõ gõ chiếc móng tay dài nhọn lên hàm răng và cân nhắc những khả năng. Một đồng minh trong hàng ngũ các sư phụ của Sorcere ư? Chuyện này nghe cũng có triển vọng đấy.</p>
+
+<p>Một ý nghĩ khác chợt lóe lên trong đầu Masoj, và gã kéo mở chiếc tủ bên cạnh Alton, bắt đầu lục lọi đồ đạc bên trong. Alton giật mình nhăn mặt khi nghe thấy tiếng vài lọ gốm và thủy tinh va đập vào nhau loảng xoảng, nghĩ tới những nguyên liệu phép thuật, thậm chí có thể là những lọ dược thủy đã hoàn thành, có nguy cơ bị phá hỏng bởi sự bất cẩn của tên học việc. <em>Có lẽ Melee-Magthere mới là lựa chọn tốt hơn cho tên này,</em> hắn thầm nghĩ.</p>
+
+<p>Tuy nhiên, một lát sau gã drow trẻ tuổi đã quay ra, và Alton chợt nhớ ra mình chẳng ở vào vị thế để mà phán xét như vậy.</p>
+
+<p>“Thứ này là của ta,” Masoj tuyên bố, giơ cho Alton xem một vật nhỏ màu đen: một bức tượng nhỏ bằng đá mã não đen chạm khắc tinh xảo đến kinh ngạc hình một con báo đang săn mồi. “Một món quà từ một cư dân của các tầng giới thấp hơn để trả công cho chút giúp đỡ ta dành cho hắn.”</p>
+
+<p>“Ngươi đã giúp đỡ một sinh vật như thế sao?” Alton không nhịn được phải hỏi, khó mà tin nổi một tên học việc quèn lại có đủ khả năng cần thiết để thậm chí sống sót sau cuộc chạm trán với một kẻ thù khó lường và hùng mạnh đến vậy.</p>
+
+<p>“Kẻ Vô Diện—” Masoj lại đá vào xác chết một cái nữa —“đã cướp công và chiếm luôn bức tượng, nhưng chúng là của ta! Mọi thứ khác trong này tất nhiên sẽ thuộc về ngươi. Ta biết ma lực của hầu hết bọn chúng và sẽ chỉ cho ngươi biết món nào là món nào.”</p>
+
+<p>Tươi tỉnh hẳn lên trước niềm hy vọng rằng mình quả thực sẽ sống sót qua ngày kinh hoàng này, Alton lúc này chẳng mấy bận tâm đến bức tượng nhỏ kia. Tất cả những gì hắn muốn là được giải thoát khỏi đám tơ nhện để đi tìm hiểu sự thật về số phận gia tộc mình. Rồi Masoj, vốn luôn là một gã drow trẻ tuổi khó lường, đột ngột quay ngoắt đi và bước ra xa.</p>
+
+<p>“Ngươi đi đâu đấy?” Alton hỏi.</p>
+
+<p>“Đi lấy axit.”</p>
+
+<p>“Axit sao?” Alton che giấu cơn hoảng loạn khá tốt, dù hắn có một linh cảm khủng khiếp rằng mình đã hiểu Masoj định làm gì.</p>
+
+<p>“Ngươi muốn lớp ngụy trang trông phải thật giống chứ,” Masoj giải thích bằng giọng điệu tỉnh bơ như lẽ đương nhiên. “Nếu không, nó đâu còn ra dáng ngụy trang nữa. Chúng ta nên tận dụng mạng tơ khi nó vẫn còn tác dụng. Nó sẽ giữ cho ngươi đứng yên.”</p>
+
+<p>“Không,” Alton định phản đối, nhưng Masoj xoay phắt người lại nhìn hắn, nụ cười tà ác ngoác rộng trên khuôn mặt.</p>
+
+<p>“Nghe cũng có vẻ hơi đau đớn, lại tốn bao nhiêu công sức thật đấy,” Masoj thừa nhận. “Ngươi không còn gia tộc và sẽ chẳng tìm được đồng minh nào ở Sorcere đâu, bởi Kẻ Vô Diện vốn bị các sư phụ khác khinh ghét vô cùng.” Gã nâng cây nỏ lên ngang tầm mắt Alton và lắp một mũi phi tiêu tẩm độc khác. “Có lẽ ngươi thích chết hơn chăng.”</p>
+
+<p>“Đi lấy axit đi!” Alton hét lên.</p>
+
+<p>“Để làm gì cơ chứ?” Masoj trêu chọc, vung vẩy cây nỏ. “Ngươi còn gì để sống nữa đâu, Alton DeVir của Không Gia Tộc Nào Đáng Nhắc Tên?”</p>
+
+<p>“Trả thù,” Alton gằn giọng đầy khinh miệt, cơn thịnh nộ thuần khiết trong giọng nói hắn khiến gã Masoj tự mãn phải giật mình chùn chân. “Ngươi vẫn chưa học được điều này đâu — dù rồi ngươi sẽ biết thôi, cậu học trò trẻ của ta ạ — nhưng chẳng có gì trên đời này mang lại mục đích sống mãnh liệt hơn cơn khát trả thù đâu!”</p>
+
+<p>Masoj hạ cây nỏ xuống, nhìn gã drow bị trói bằng ánh mắt kính nể, thậm chí gần như khiếp sợ. Dẫu vậy, tên học việc nhà Hun'ett vẫn chưa thể thấu hiểu hết sức nặng trong lời tuyên ngôn của Alton cho tới khi Alton nhắc lại, lần này với một nụ cười háo hức nở trên môi: “Đi lấy axit đi.”</p>
+        </div>
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+          <a class="nav-btn nav-prev" href="#chapter-2">← Chương 2: Sự Sụp Đổ Của Gia Tộc DeVir</a>
+          <a class="nav-btn nav-next" href="#chapter-4">Chương 4: Đệ Nhất Gia Tộc →</a>
+        </nav>
+      </article>
+        
+
+      <article id="chapter-4" class="ebook-section kind-chapter" data-title="Chương 4: Đệ Nhất Gia Tộc">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">Chương 4</div>
+          <h2 class="chapter-title">Đệ Nhất Gia Tộc</h2>
+          <div class="chapter-original">Chapter 4: The First House · ~18 phút đọc</div>
+          <div class="chapter-ornament" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+        <div class="chapter-body">
+          <p>Bốn chu kỳ của Narbondel — tức bốn ngày — sau đó, một chiếc đĩa phát sáng màu xanh lam lơ lửng trôi dọc theo con đường đá hai bên trồng nấm tiến về phía cánh cổng phủ đầy hình nhện của Gia tộc Do'Urden. Các lính canh dõi theo nó từ khung cửa sổ của hai tòa tháp ngoài cùng và từ trong khu dinh thự khi nó kiên nhẫn lơ lửng cách mặt đất chừng một mét. Chỉ vài giây sau, tin báo đã đến tai gia đình thống trị.</p>
+
+<p>“Nó có thể là thứ gì được chứ?” Briza hỏi Zaknafein khi ả, vị Bậc Thầy Vũ Khí, Dinin và Maya tập trung trên ban công tầng trên.</p>
+
+<p>“Một lệnh triệu tập chăng?” Zak vừa hỏi vừa như trả lời. “Chúng ta sẽ không biết được cho đến khi xuống kiểm tra.”</p>
+
+<p>Hắn bước lên lan can rồi bước thẳng ra khoảng không, sau đó dùng thuật lơ lửng hạ dần xuống sân dinh thự. Briza ra hiệu cho Maya, và cô con gái út nhà Do'Urden liền nối gót theo Zak.</p>
+
+<p>“Nó mang gia huy của Gia tộc Baenre,” Zak gọi vọng lên sau khi tiến lại gần hơn. Hắn và Maya mở tung cánh cổng lớn, và chiếc đĩa nhẹ nhàng trượt vào trong, không hề biểu lộ bất kỳ động thái thù địch nào.</p>
+
+<p>“Baenre,” Briza lặp lại qua vai, hướng dọc theo hành lang dinh thự nơi Mẫu Tộc Trưởng Malice và Rizzen đang chờ đợi.</p>
+
+<p>“Xem ra người được mời đến diện kiến rồi, Mẫu Tộc Trưởng,” Dinin chen vào, giọng đầy căng thẳng.</p>
+
+<p>Malice bước ra ngoài ban công, và phu quân của bà ta ngoan ngoãn theo sau.</p>
+
+<p>“Liệu bọn chúng có biết về cuộc tấn công của chúng ta không?” Briza hỏi bằng ám hiệu câm, và mọi thành viên của Gia tộc Do'Urden, từ quý tộc đến thường dân, đều chung nỗi bất an ấy. Gia tộc DeVir chỉ mới bị xóa sổ cách đây vài ngày, nên một tấm thiệp triệu tập từ Đệ Nhất Mẫu Tộc Trưởng của Menzoberranzan khó có thể được xem là một sự trùng hợp ngẫu nhiên.</p>
+
+<p>“Gia tộc nào mà chẳng biết,” Malice đáp thành tiếng, không cho rằng việc giữ im lặng là biện pháp đề phòng cần thiết ngay trong ranh giới khu dinh thự của chính mình. “Liệu chứng cứ chống lại chúng ta có đủ sức thuyết phục đến mức Hội Đồng Thống Trị buộc phải ra tay hay không?” Bà ta nhìn chằm chằm vào Briza, đôi mắt thẫm màu luân phiên chuyển đổi giữa ánh đỏ rực của thị giác hồng ngoại và sắc xanh lục sâu thẳm khi ở dưới nguồn sáng thường. “Đó mới là câu hỏi chúng ta cần đặt ra.” Malice bước lên bệ ban công, nhưng Briza vội túm lấy vạt sau chiếc áo choàng đen dày của bà để giữ lại.</p>
+
+<p>“Mẹ không định đi cùng thứ đó đấy chứ?” Briza hỏi.</p>
+
+<p>Ánh nhìn đáp trả của Malice thậm chí còn lộ rõ vẻ sửng sốt hơn. “Tất nhiên là có,” bà ta đáp. “Mẫu Tộc Trưởng Baenre sẽ không công khai triệu gọi ta nếu mụ có ý định làm hại ta. Ngay cả quyền lực của mụ cũng không lớn đến mức có thể phớt lờ những luật lệ căn bản của thành phố này.”</p>
+
+<p>“Nàng có chắc mình sẽ được an toàn không?” Rizzen hỏi, thực sự lo lắng. Nếu Malice bỏ mạng, Briza sẽ tiếp quản gia tộc, và Rizzen ngờ rằng cô con gái trưởng sẽ chẳng muốn có bất kỳ nam nhân nào bên cạnh mình. Ngay cả khi ả đàn bà tàn độc ấy có muốn một Phu Quân, Rizzen cũng chẳng dại gì muốn ngồi vào vị trí đó. Hắn không phải cha của Briza, thậm chí còn chẳng nhiều tuổi bằng ả. Rõ ràng, vị Phu Quân đương nhiệm của gia tộc đang đặt cược rất nhiều vào sự bình an lâu dài của Mẫu Tộc Trưởng Malice.</p>
+
+<p>“Sự quan tâm của chàng khiến ta cảm động đấy,” Malice đáp, thừa hiểu nỗi sợ thực sự của chồng mình. Bà ta giật vạt áo khỏi tay Briza rồi bước ra khỏi lan can, vừa chậm rãi hạ xuống vừa vuốt phẳng áo choàng. Briza lắc đầu khinh bỉ và ra hiệu cho Rizzen theo ả quay vào trong dinh thự, bởi ả cho rằng thật không khôn ngoan khi để phần lớn gia tộc phơi bày trước những cặp mắt thù địch như vậy.</p>
+
+<p>“Bà có cần người hộ tống không?” Zak hỏi khi Malice ngồi lên chiếc đĩa.</p>
+
+<p>“Ta chắc chắn mình sẽ có đoàn hộ tống ngay khi ra khỏi ranh giới khu dinh thự này,” Malice đáp. “Mẫu Tộc Trưởng Baenre sẽ không mạo hiểm để ta gặp bất kỳ nguy hiểm nào khi đang nằm dưới sự bảo trợ của gia tộc mụ.”</p>
+
+<p>“Phải,” Zak nói, “nhưng bà có cần người hộ tống từ Gia tộc Do'Urden không?”</p>
+
+<p>“Nếu cần, đã có hai chiếc đĩa bay vào rồi,” Malice đáp bằng giọng dứt khoát. Vị Mẫu Tộc Trưởng bắt đầu cảm thấy sự lo xa của những kẻ xung quanh thật ngột ngạt. Sau cùng, bà ta mới là Mẫu Tộc Trưởng — kẻ mạnh nhất, lớn tuổi nhất và khôn ngoan nhất — và bà ta không ưa chuyện kẻ khác nghi ngờ quyết định của mình. Hướng về chiếc đĩa, Malice ra lệnh: “Hãy thi hành nhiệm vụ được giao đi, để chúng ta kết thúc chuyện này cho xong!”</p>
+
+<p>Zak suýt nữa thì bật cười khẩy trước cách chọn từ của Malice.</p>
+
+<p>“Mẫu Tộc Trưởng Malice Do'Urden,” một giọng nói ma thuật vang lên từ chiếc đĩa, “Mẫu Tộc Trưởng Baenre gửi lời chào trân trọng. Đã quá lâu rồi kể từ lần cuối hai người ngồi đàm đạo cùng nhau.”</p>
+
+<p><em>“Chưa từng có lần nào,”</em> Malice ra ám hiệu cho Zak. “Vậy thì đưa ta đến Gia tộc Baenre đi!” Malice quát lớn. “Ta không muốn lãng phí thời gian chuyện trò với một cái miệng ma thuật!”</p>
+
+<p>Xem ra Mẫu Tộc Trưởng Baenre đã lường trước sự thiếu kiên nhẫn của Malice, bởi không thêm một lời nào nữa, chiếc đĩa lập tức lơ lửng trôi ngược ra khỏi khu dinh thự Do'Urden.</p>
+
+<p>Zak đóng cổng lại ngay khi nó rời đi, rồi nhanh chóng ra hiệu cho binh lính của mình hành động. Malice không muốn có người đi cùng một cách công khai, nhưng mạng lưới gián điệp của Do'Urden sẽ bí mật bám theo từng chuyển động của chiếc đĩa nhà Baenre, cho tận đến cánh cổng khu dinh thự nguy nga của gia tộc thống trị.</p>
+
+<hr class="scene-break">
+
+<p>Dự đoán của Malice về đoàn hộ tống quả không sai. Ngay khi chiếc đĩa lướt xuống khỏi lối đi dẫn vào khu dinh thự Do'Urden, hai mươi nữ binh sĩ của Gia tộc Baenre lập tức bước ra từ chỗ ẩn nấp dọc hai bên đại lộ. Họ xếp thành một đội hình hình thoi phòng thủ bao quanh vị Mẫu Tộc Trưởng khách quý. Ở mỗi góc của đội hình là một nữ vệ binh mặc áo choàng đen thêu hình một con nhện lớn màu tím và đỏ sau lưng — lễ phục của một Đại Tư Tế.</p>
+
+<p>“Chính những cô con gái của Baenre,” Malice thầm nghĩ, bởi chỉ con gái của các gia tộc quý tộc mới có thể đạt đến địa vị ấy. Đệ Nhất Mẫu Tộc Trưởng đã cẩn trọng biết bao để đảm bảo sự an toàn cho Malice trên đường đi!</p>
+
+<p>Nô lệ và thường dân drow cuống cuồng giẫm đạp lên nhau trong nỗ lực tuyệt vọng nhằm tránh thật xa đoàn tùy tùng đang tiến tới khi cả nhóm men theo những con phố uốn lượn hướng về khu rừng nấm. Chỉ duy nhất binh lính của Gia tộc Baenre mới đeo gia huy một cách công khai như thế, và chẳng kẻ nào dại dột muốn chọc giận Mẫu Tộc Trưởng Baenre dưới bất kỳ hình thức nào.</p>
+
+<p>Malice chỉ đảo mắt đầy kinh ngạc và thầm mong mình có thể chạm tới thứ quyền lực ấy trước khi lìa đời.</p>
+
+<p>Vài phút sau, bà ta lại phải đảo mắt thêm lần nữa khi cả đoàn tiến gần đến Đệ Nhất Gia Tộc. Gia tộc Baenre chiếm trọn hai mươi măng đá cao vút và uy nghi, tất cả đều được nối liền với nhau bằng những cây cầu uốn lượn thanh thoát cùng các bức tường lan can chạm trổ tinh xảo. Ma thuật và lửa tiên tỏa sáng rực rỡ từ hàng nghìn bức tượng điêu khắc riêng biệt, trong khi hàng trăm lính canh khoác giáp phục lộng lẫy rảo bước tuần tra theo những đội hình hoàn hảo.</p>
+
+<p>Ấn tượng hơn nữa là những công trình ngược chiều — ba mươi thạch nhũ nhỏ hơn thuộc Gia tộc Baenre. Chúng rủ xuống từ trần hang, phần gốc chìm khuất trong màn bóng tối trên cao. Một số nối liền chóp với chóp của những ngọn măng đá, số khác treo lơ lửng tự do như những ngọn giáo chực chờ phóng xuống. Những dãy ban công chạy vòng quanh, xoắn ốc lên cao như đường ren của một chiếc đinh vít, được xây dọc theo suốt chiều dài của chúng, rực sáng bởi nguồn ma lực dồi dào và những đường nét kiến trúc nổi bật.</p>
+
+<p>Bức tường rào nối liền chân các măng đá bên ngoài, bao bọc lấy toàn bộ khu dinh thự, cũng được tạo nên từ ma thuật. Đó là một tấm mạng nhện khổng lồ, ánh lên sắc bạc nổi bật trên nền xanh lam chung của phần còn lại khu ngoại vi. Người ta đồn rằng nó là món quà do chính tay Lolth ban tặng, với những sợi tơ bền chắc như sắt thép và dày bằng cả cánh tay của một Tiên Hắc Ám. Bất cứ thứ gì chạm vào hàng rào của nhà Baenre, kể cả những thứ vũ khí sắc bén nhất của người drow, đều sẽ bị dính chặt lấy cho đến khi Mẫu Tộc Trưởng ra lệnh cho hàng rào thả ra.</p>
+
+<p>Malice cùng đoàn hộ tống tiến thẳng về phía một đoạn hàng rào hình tròn đối xứng nằm giữa hai tòa tháp ngoài cao nhất. Khi họ lại gần, cánh cổng liền cuộn xoắn và mở ra, để lộ một khoảng trống đủ rộng cho cả đoàn bước qua.</p>
+
+<p>Malice ngồi im suốt quãng đường, cố gắng tỏ ra chẳng mấy ấn tượng.</p>
+
+<p>Hàng trăm binh sĩ tò mò dõi theo đoàn rước khi nó tiến về công trình trung tâm của Gia tộc Baenre — mái vòm giáo đường khổng lồ tỏa ánh sáng tím. Đám lính thường tách khỏi đoàn tùy tùng, chỉ để lại bốn vị Đại Tư Tế hộ tống Mẫu Tộc Trưởng Malice vào bên trong.</p>
+
+<p>Cảnh tượng phía sau cánh cửa lớn của giáo đường không hề khiến bà ta thất vọng. Một tế đàn trung tâm ngự trị khắp không gian, với những dãy ghế dài uốn lượn thành hàng chục vòng xoắn ốc tỏa ra tận rìa đại sảnh. Hai nghìn người drow có thể ngồi gọn trong đó mà vẫn còn dư chỗ duỗi chân. Vô số tượng đá và thần tượng đứng rải rác khắp nơi, phát sáng trong thứ ánh sáng đen tĩnh lặng. Lơ lửng trên không trung, cao phía trên tế đàn là một ảo ảnh khổng lồ rực sáng, mang hai sắc đỏ và đen, chậm rãi và liên tục biến đổi qua lại giữa hình hài của một con nhện và một nữ drow kiều diễm.</p>
+
+<p>“Một tác phẩm của Gromph, pháp sư trưởng của ta,” Mẫu Tộc Trưởng Baenre giải thích từ vị trí trên cao của tế đàn, đoán rằng Malice, cũng như bất kỳ ai từng đặt chân đến Giáo Đường Baenre, đều đang choáng ngợp trước cảnh tượng ấy. “Ngay cả bọn pháp sư cũng có chỗ đứng riêng của chúng.”</p>
+
+<p>“Miễn là chúng nhớ rõ vị trí của mình,” Malice đáp lời, nhẹ nhàng trượt xuống khỏi chiếc đĩa lúc này đã đứng yên.</p>
+
+<p>“Phải,” Mẫu Tộc Trưởng Baenre đồng tình. “Đám nam nhân đôi khi thật quá đỗi tự phụ, nhất là bọn pháp sư! Dù vậy, dạo này ta vẫn ước giá mà có Gromph ở bên cạnh nhiều hơn. Chắc ngươi cũng biết, nó đã được bổ nhiệm làm Đại Pháp Sư của Menzoberranzan, nên lúc nào cũng bận rộn với Narbondel hay đủ thứ công việc tương tự.”</p>
+
+<p>Malice chỉ khẽ gật đầu và giữ im lặng. Tất nhiên bà ta biết con trai của Baenre là pháp sư đứng đầu thành phố. Ai mà chẳng biết. Ai cũng biết cả chuyện con gái của Baenre, Triel, là Nữ Viện Trưởng của Học Viện — một địa vị danh giá bậc nhất tại Menzoberranzan, chỉ đứng sau danh hiệu Mẫu Tộc Trưởng của từng gia tộc. Malice chẳng chút nghi ngờ rằng Mẫu Tộc Trưởng Baenre sẽ sớm khéo léo lồng ghép sự thật ấy vào cuộc trò chuyện mà thôi.</p>
+
+<p>Trước khi Malice kịp bước tới bậc thang dẫn lên tế đàn, kẻ hộ tống mới nhất của bà ta đã bước ra từ trong bóng tối. Malice công khai nhăn mặt khi trông thấy thứ sinh vật ấy — một con illithid, một kẻ hút tâm trí. Nó cao khoảng sáu bộ, cao hơn Malice trọn một bộ, mà phần lớn sự chênh lệch ấy đến từ cái đầu khổng lồ của nó. Nhầy nhụa và lấp lánh chất dịch, cái đầu trông hệt như một con bạch tuộc với đôi mắt trắng đục không có con ngươi.</p>
+
+<p>Malice nhanh chóng lấy lại vẻ điềm tĩnh. Những kẻ hút tâm trí không phải là thứ xa lạ ở Menzoberranzan, và lời đồn đại kể rằng có một con đã kết giao với Mẫu Tộc Trưởng Baenre. Tuy nhiên, những sinh vật này — vốn thông minh hơn và tàn ác hơn cả người drow — hầu như lúc nào cũng khiến người ta rùng mình kinh tởm.</p>
+
+<p>“Ngươi có thể gọi nó là Methil,” Mẫu Tộc Trưởng Baenre giới thiệu. “Tên thật của nó vượt quá khả năng phát âm của ta. Nó là một người bạn.”</p>
+
+<p>Trước khi Malice kịp đáp lời, Baenre nói thêm: “Dĩ nhiên, Methil mang lại cho ta lợi thế trong cuộc thảo luận này, còn ngươi thì chưa quen với đám illithid.” Rồi, trong lúc miệng Malice há hốc đầy kinh ngạc, Mẫu Tộc Trưởng Baenre phất tay cho con illithid lui xuống.</p>
+
+<p>“Bà đã đọc suy nghĩ của ta,” Malice phản đối. Rất ít kẻ có thể xuyên qua hàng rào tinh thần của một Đại Tư Tế đủ sâu để đọc được suy nghĩ của bà ta, và hành động ấy bị coi là trọng tội bậc nhất trong xã hội drow.</p>
+
+<p>“Không!” Mẫu Tộc Trưởng Baenre lập tức lên tiếng tự vệ. “Xin thứ lỗi, Mẫu Tộc Trưởng Malice. Methil đọc suy nghĩ — ngay cả suy nghĩ của một Đại Tư Tế — dễ dàng như ta và ngươi nghe tiếng nói vậy. Nó giao tiếp bằng thần giao cách cảm. Ta lấy danh dự ra thề, ta thậm chí còn không nhận ra ngươi chưa hề nói ra suy nghĩ của mình.”</p>
+
+<p>Malice nán lại nhìn sinh vật ấy rời khỏi đại sảnh, rồi mới bước lên các bậc thang dẫn tới tế đàn. Bất chấp mọi nỗ lực kiềm chế, thỉnh thoảng bà ta vẫn không ngăn được mình liếc lên hình ảnh nhện và nữ drow đang không ngừng biến hóa phía trên.</p>
+
+<p>“Gia tộc Do'Urden dạo này thế nào rồi?” Mẫu Tộc Trưởng Baenre hỏi, làm ra vẻ lịch sự.</p>
+
+<p>“Khá tốt,” Malice đáp, lúc này bận tâm đến việc quan sát đối thủ hơn là trò chuyện. Chỉ có hai người họ ở trên đỉnh tế đàn, dù chắc chắn có khoảng một tá tư tế đang lẩn khuất trong bóng tối của đại sảnh, dõi mắt canh chừng tình hình.</p>
+
+<p>Malice phải dồn hết sức lực mới che giấu nổi sự khinh miệt dành cho Mẫu Tộc Trưởng Baenre. Malice đã già, gần năm trăm tuổi, nhưng Mẫu Tộc Trưởng Baenre thì cổ xưa đến mức đáng sợ. Theo một số lời kể, đôi mắt mụ đã chứng kiến sự hưng thịnh và suy tàn của cả một thiên niên kỷ, dù người drow hiếm khi sống quá thế kỷ thứ bảy — và chắc chắn không bao giờ qua nổi thế kỷ thứ tám. Trong khi người drow thường không để lộ dấu vết tuổi tác — Malice giờ đây vẫn xinh đẹp và tràn đầy sức sống hệt như ngày sinh nhật lần thứ một trăm của mình — thì Mẫu Tộc Trưởng Baenre lại héo hon và tiều tụy. Những nếp nhăn quanh khóe miệng mụ chằng chịt như mạng nhện, và mụ khó nhọc lắm mới giữ cho đôi mí mắt nặng trĩu không sụp hẳn xuống. <em>Mẫu Tộc Trưởng Baenre đáng lẽ phải chết từ lâu rồi,</em> Malice thầm nhận xét, <em>nhưng mụ vẫn còn sống sờ sờ ra đó.</em></p>
+
+<p>Mẫu Tộc Trưởng Baenre, kẻ tưởng chừng đã vượt xa giới hạn của đời người ấy, lại đang mang thai, và chỉ vài chục ngày nữa là đến kỳ sinh nở.</p>
+
+<p>Ở phương diện này, Mẫu Tộc Trưởng Baenre cũng thách thức mọi quy luật thông thường của Tiên Hắc Ám. Mụ đã sinh nở hai mươi lần — gấp đôi bất kỳ ai khác ở Menzoberranzan — và mười lăm trong số những đứa con mụ sinh ra đều là nữ giới, mỗi người đều là một Đại Tư Tế! Mười đứa con của Baenre thậm chí còn nhiều tuổi hơn cả Malice!</p>
+
+<p>“Hiện giờ ngươi đang nắm trong tay bao nhiêu binh sĩ?” Mẫu Tộc Trưởng Baenre hỏi, nghiêng người về phía trước tỏ vẻ quan tâm.</p>
+
+<p>“Ba trăm,” Malice đáp.</p>
+
+<p>“Ồ,” mụ drow già nua héo hon trầm ngâm, đưa một ngón tay áp lên môi. “Ta lại nghe nói con số đó là ba trăm năm mươi.”</p>
+
+<p>Malice bất giác nhăn mặt. Baenre đang trêu chọc bà ta, ám chỉ số binh sĩ mà Gia tộc Do'Urden vừa thu nạp thêm sau cuộc đột kích vào Gia tộc DeVir.</p>
+
+<p>“Ba trăm,” Malice nhắc lại.</p>
+
+<p>“Tất nhiên rồi,” Baenre đáp, ngả người ra sau.</p>
+
+<p>“Còn Gia tộc Baenre nắm giữ một nghìn quân phải không?” Malice hỏi lại, chẳng vì lý do nào khác ngoài việc giữ thế ngang hàng trong cuộc đối thoại.</p>
+
+<p>“Đó là con số của chúng ta suốt nhiều năm qua.”</p>
+
+<p>Malice lại tự hỏi vì sao thứ sinh vật già nua lụ khụ này vẫn còn sống được đến tận hôm nay. Chắc chắn có hơn một cô con gái nhà Baenre khao khát ngôi vị Mẫu Tộc Trưởng. Tại sao chúng không âm mưu hạ sát Mẫu Tộc Trưởng Baenre cho xong? Hoặc tại sao chẳng có đứa nào trong số chúng — nhiều kẻ đã bước vào giai đoạn cuối đời — tự tách ra lập gia tộc riêng, như thông lệ của các nữ quý tộc khi bước qua thế kỷ thứ năm? Chừng nào còn sống dưới quyền cai trị của Mẫu Tộc Trưởng Baenre, con cái của chúng thậm chí còn chẳng được công nhận là quý tộc mà sẽ bị giáng xuống hàng thường dân.</p>
+
+<p>“Ngươi đã nghe về số phận của Gia tộc DeVir chưa?” Mẫu Tộc Trưởng Baenre hỏi thẳng, tỏ ra chán ngán màn xã giao rào đón chẳng kém gì đối phương.</p>
+
+<p>“Gia tộc nào cơ?” Malice hỏi lại đầy ẩn ý. Vào thời điểm này, chẳng còn thứ gì gọi là Gia tộc DeVir ở Menzoberranzan nữa. Theo cách nhìn nhận của người drow, gia tộc đó không còn tồn tại; gia tộc đó chưa từng bao giờ tồn tại.</p>
+
+<p>Mẫu Tộc Trưởng Baenre cười khanh khách. “Tất nhiên rồi,” mụ đáp. “Giờ ngươi đã là Mẫu Tộc Trưởng của Gia tộc thứ Chín. Quả là một vinh dự lớn lao.”</p>
+
+<p>Malice gật đầu. “Nhưng chẳng thể sánh bằng vinh dự làm Mẫu Tộc Trưởng của Gia tộc thứ Tám.”</p>
+
+<p>“Phải,” Baenre đồng tình, “nhưng thứ Chín chỉ còn cách một bậc nữa thôi là chạm tới một ghế trong Hội Đồng Thống Trị rồi.”</p>
+
+<p>“Đó quả thực sẽ là một vinh dự lớn,” Malice đáp. Bà ta bắt đầu hiểu ra rằng Baenre không đơn thuần chỉ đang chọc tức mình, mà còn đang chúc mừng bà ta, đồng thời thúc đẩy bà ta vươn tới những vinh quang lớn hơn nữa. Malice cảm thấy phấn chấn hẳn lên trước ý nghĩ đó. Baenre là kẻ được Nữ Hoàng Nhện sủng ái bậc nhất. Nếu mụ hài lòng với sự thăng tiến của Gia tộc Do'Urden, thì Lolth cũng vậy.</p>
+
+<p>“Chẳng vinh dự như ngươi tưởng đâu,” Baenre nói. “Chúng ta chỉ là một đám mụ đàn bà già nua hay xen vào chuyện người khác, thi thoảng tụ họp lại để tìm cách thọc tay vào những chỗ chẳng thuộc về mình.”</p>
+
+<p>“Cả thành phố đều công nhận quyền cai trị của các vị.”</p>
+
+<p>“Chúng có lựa chọn nào khác sao?” Baenre bật cười. “Dù vậy, chuyện của người drow vẫn nên để cho các Mẫu Tộc Trưởng của từng gia tộc tự giải quyết thì hơn. Lolth sẽ chẳng bao giờ dung thứ cho một hội đồng tối cao áp đặt bất cứ thứ gì dù chỉ thoáng giống với quyền cai trị tuyệt đối. Ngươi không tin rằng Gia tộc Baenre đã chinh phục toàn bộ Menzoberranzan từ lâu rồi nếu đó thực sự là ý muốn của Nữ Hoàng Nhện sao?”</p>
+
+<p>Malice cựa mình đầy kiêu hãnh trên ghế, kinh hãi trước những lời lẽ ngạo mạn đến thế.</p>
+
+<p>“Tất nhiên không phải bây giờ,” Mẫu Tộc Trưởng Baenre giải thích. “Thành phố vào thời đại này đã quá rộng lớn cho một hành động như vậy. Nhưng từ rất lâu trước kia, thậm chí trước cả khi ngươi ra đời, Gia tộc Baenre hẳn đã chẳng thấy cuộc chinh phạt ấy khó khăn chút nào. Song đó không phải là con đường của chúng ta. Lolth khuyến khích sự đa dạng. Người hài lòng khi các gia tộc tồn tại để kiềm chế lẫn nhau, sẵn sàng kề vai sát cánh chiến đấu khi có chung mối nguy.” Mụ ngừng lại một thoáng, để một nụ cười hiện lên trên đôi môi nhăn nheo. “Và sẵn sàng vồ lấy bất kỳ kẻ nào đánh mất ân sủng của Người.”</p>
+
+<p>Lại thêm một lời ám chỉ trực tiếp nữa về Gia tộc DeVir, Malice thầm ghi nhận, và lần này còn gắn liền thẳng với niềm hân hoan của Nữ Hoàng Nhện. Malice thả lỏng dáng vẻ căng thẳng giận dữ của mình và nhận thấy phần còn lại của cuộc trò chuyện — kéo dài trọn hai giờ đồng hồ — với Mẫu Tộc Trưởng Baenre thật sự rất thú vị.</p>
+
+<p>Dẫu vậy, khi đã quay trở lại chiếc đĩa và lơ lửng trôi ra khỏi khu dinh thự, đi ngang qua gia tộc nguy nga và hùng mạnh nhất toàn cõi Menzoberranzan, Malice không hề mỉm cười. Trước màn phô trương quyền lực công khai đến nhường ấy, bà ta không thể nào quên rằng mục đích của Mẫu Tộc Trưởng Baenre khi triệu gọi mình có đến hai mặt: vừa ngấm ngầm và bóng gió chúc mừng bà ta về cuộc đảo chính hoàn hảo, vừa nhắc nhở bà ta một cách sống động rằng chớ có nuôi tham vọng quá lớn.</p>
+        </div>
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+          <a class="nav-btn nav-prev" href="#chapter-3">← Chương 3: Đôi Mắt Trẻ Thơ</a>
+          <a class="nav-btn nav-next" href="#chapter-5">Chương 5: Rời Vòng Tay →</a>
+        </nav>
+      </article>
+        
+
+      <article id="chapter-5" class="ebook-section kind-chapter" data-title="Chương 5: Rời Vòng Tay">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">Chương 5</div>
+          <h2 class="chapter-title">Rời Vòng Tay</h2>
+          <div class="chapter-original">Chapter 5: Weaning · ~11 phút đọc</div>
+          <div class="chapter-ornament" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+        <div class="chapter-body">
+          <p>Trong suốt năm năm ròng rã, Vierna gần như dồn trọn mọi khoảnh khắc thức giấc vào việc chăm nom cậu bé Drizzt. Trong xã hội drow, quãng thời gian ấy không hẳn là để nuôi nấng yêu thương mà là để nhồi sọ. Đứa trẻ phải học những kỹ năng vận động và ngôn ngữ cơ bản như bao hài nhi của mọi chủng tộc có trí tuệ khác, song một Tiên Hắc Ám còn phải bị rèn giũa khắc nghiệt về những giáo điều gắn kết cái xã hội hỗn loạn ấy lại với nhau.</p>
+
+<p>Với một bé trai như Drizzt, Vierna đã dành hết giờ này qua giờ khác không ngừng nhắc nhở cậu rằng cậu thấp kém hơn các nữ nhân drow. Bởi gần như trọn vẹn giai đoạn này của đời mình Drizzt đều sống trong nguyện đường của gia tộc, cậu chẳng hề tiếp xúc với nam nhân nào ngoại trừ những lúc cả tộc cùng hành lễ. Ngay cả khi toàn thể gia tộc tụ họp trong những nghi thức tà dị ấy, Drizzt vẫn lặng lẽ đứng bên cạnh Vierna, ánh mắt ngoan ngoãn cúi gằm xuống sàn.</p>
+
+<p>Khi Drizzt đã đủ lớn để hiểu và làm theo mệnh lệnh, gánh nặng trên vai Vierna cũng vơi đi đôi chút. Dù vậy, nàng vẫn dành nhiều giờ để dạy dỗ em trai — hiện tại, hai chị em đang luyện tập những cử động tinh vi của nét mặt, bàn tay và cơ thể trong mật ngữ không lời. Tuy nhiên, phần lớn thời gian nàng chỉ giao cho Drizzt công việc lau dọn bất tận trong gian nguyện đường mái vòm. Căn phòng ấy chỉ rộng chưa bằng một phần năm đại sảnh của Gia tộc Baenre, nhưng vẫn đủ sức chứa toàn bộ Tiên Hắc Ám của Gia tộc Do'Urden mà còn dư ra cả trăm chỗ ngồi.</p>
+
+<p>Làm mẫu nuôi bây giờ cũng chẳng đến nỗi tệ, Vierna thầm nghĩ, song nàng vẫn ước mình có thể dành nhiều thời gian hơn cho việc tu học. Nếu Mẫu Tộc Trưởng Malice giao trọng trách nuôi dạy đứa trẻ cho Maya, có lẽ giờ này Vierna đã được tấn phong làm Đại Tư Tế rồi. Nàng vẫn còn năm năm nữa phải gánh vác bổn phận với Drizzt; rất có thể Maya sẽ đạt tới ngôi vị Đại Tư Tế trước cả nàng!</p>
+
+<p>Vierna gạt phăng khả năng ấy khỏi đầu. Nàng không thể để mình bận tâm vào những nỗi lo như thế. Chỉ vài năm ngắn ngủi nữa thôi, nhiệm kỳ mẫu nuôi của nàng sẽ kết thúc. Vào khoảng sinh nhật lần thứ mười, Drizzt sẽ được phong làm tiểu công tử hầu cận của gia tộc và phải phục vụ tất thảy mọi người trong phủ như nhau. Nếu thành quả dạy dỗ Drizzt của nàng không làm Mẫu Tộc Trưởng Malice thất vọng, Vierna biết mình sẽ nhận được phần thưởng xứng đáng.</p>
+
+<p>"Trèo lên tường đi," Vierna ra lệnh. "Lau sạch bức tượng kia." Nàng chỉ tay về phía một pho tượng điêu khắc hình nữ nhân drow khỏa thân nằm cách sàn nhà chừng hai mươi thước bộ. Drizzt nhỏ bé ngước nhìn lên, vẻ mặt bối rối. Cậu không tài nào vừa bám chắc trên vách tường vừa trèo lên tới pho tượng để lau chùi sạch sẽ được. Thế nhưng Drizzt hiểu rõ cái giá đắt đỏ của sự bất tuân — thậm chí chỉ là một thoáng chần chừ — nên cậu vội vươn tay lên, dò tìm điểm bám đầu tiên.</p>
+
+<p>"Không phải kiểu đó!" Vierna quát mắng.</p>
+
+<p>"Vậy phải làm sao ạ?" Drizzt đánh bạo hỏi lại, bởi cậu hoàn toàn chẳng hiểu chị mình đang ám chỉ điều gì.</p>
+
+<p>"Dùng ý chí mà đưa mình lên chỗ pho tượng quái điểu kia," Vierna giải thích.</p>
+
+<p>Khuôn mặt nhỏ nhắn của Drizzt nhăn lại đầy hoang mang.</p>
+
+<p>"Ngươi là một quý tộc của Gia tộc Do'Urden!" Vierna quát thẳng vào mặt cậu. "Hoặc ít nhất một ngày nào đó ngươi sẽ giành được danh phận ấy. Trong chiếc túi đeo cổ của ngươi có gia huy của gia tộc, một món bảo vật mang ma lực không nhỏ đâu." Thực lòng Vierna vẫn chưa chắc Drizzt đã sẵn sàng cho thử thách này hay chưa; thuật lơ lửng là một biểu hiện bậc cao của ma thuật bẩm sinh nơi tộc drow, chắc chắn khó hơn nhiều so với việc thắp sáng đồ vật bằng lửa tiên hay triệu hồi những quả cầu bóng tối. Tấm gia huy của nhà Do'Urden có khả năng khuếch đại những năng lực bẩm sinh ấy của Tiên Hắc Ám — thứ phép thuật thường chỉ thức tỉnh khi một drow trưởng thành. Trong khi hầu hết quý tộc drow chỉ có thể triệu hồi ma lực để bay lơ lửng khoảng một lần mỗi ngày, thì các quý tộc Gia tộc Do'Urden, nhờ có tấm phù hiệu ấy, lại có thể thi triển nhiều lần liên tiếp.</p>
+
+<p>Thông thường, Vierna sẽ chẳng bao giờ thử điều này với một bé trai chưa đầy mười tuổi, nhưng Drizzt đã bộc lộ quá nhiều tiềm năng trong vài năm trở lại đây khiến nàng thấy thử một lần cũng chẳng hại gì. "Chỉ cần đứng thẳng hàng bên dưới pho tượng," nàng giảng giải, "rồi dùng ý chí thúc đẩy bản thân bay lên."</p>
+
+<p>Drizzt ngước nhìn bức tượng nữ nhân, rồi bước tới đặt chân đứng ngay phía trước khuôn mặt thanh tú góc cạnh của nó. Cậu đưa tay chạm vào cổ áo, cố gắng hòa nhịp tâm trí với tấm gia huy. Trước đây cậu từng mơ hồ cảm nhận được đồng xu ma thuật này ẩn chứa một thứ sức mạnh nào đó, nhưng ấy chỉ là cảm giác thô sơ, trực giác non nớt của một đứa trẻ. Giờ đây, khi đã có mục tiêu tập trung và lời xác nhận cho mối nghi hoặc của mình, cậu cảm nhận rõ mồn một những rung động của nguồn năng lượng ma thuật.</p>
+
+<p>Mấy hơi thở sâu giúp gột sạch mọi tạp niệm khỏi tâm trí cậu bé drow. Cậu gạt bỏ mọi cảnh vật xung quanh căn phòng; trong mắt cậu giờ chỉ còn lại pho tượng, đích đến duy nhất. Cậu cảm thấy thân thể mình nhẹ bẫng đi, hai gót chân nhấc khỏi mặt sàn, rồi cậu đứng chênh vênh trên một đầu ngón chân dù chẳng hề cảm thấy chút trọng lượng nào đè lên đó. Drizzt quay sang nhìn Vierna, nụ cười rạng rỡ đầy kinh ngạc... rồi ngay lập tức ngã nhào thành một đống trên sàn.</p>
+
+<p>"Đồ nam nhân ngu xuẩn!" Vierna mắng nhiếc. "Thử lại! Thử cả ngàn lần nếu cần!" Nàng đưa tay chạm vào chiếc roi đầu rắn giắt bên thắt lưng. "Nếu ngươi thất bại..."</p>
+
+<p>Drizzt ngoảnh mặt đi, tự rủa thầm bản thân. Chính niềm hân hoan nhất thời của cậu đã khiến phép thuật đứt quãng. Dẫu vậy, giờ cậu đã biết mình có thể làm được, và cậu không sợ bị đánh đòn. Cậu lại tập trung tinh thần vào pho tượng và để nguồn năng lượng ma thuật tụ hội trong cơ thể.</p>
+
+<p>Vierna cũng biết rốt cuộc Drizzt sẽ thành công. Trí óc cậu sắc bén chẳng kém bất kỳ ai nàng từng gặp, kể cả các nữ nhân khác của Gia tộc Do'Urden. Đứa trẻ này lại còn ngoan cố nữa; Drizzt sẽ không đời nào chịu để phép thuật khuất phục mình. Nàng biết cậu sẵn sàng đứng lì dưới chân pho tượng cho đến khi đói lả mà ngất đi nếu cần.</p>
+
+<p>Vierna dõi theo cậu trải qua hết loạt thành công nho nhỏ rồi lại thất bại, lần cuối cùng khiến Drizzt rơi thẳng từ độ cao gần mười thước bộ xuống đất. Vierna khẽ rùng mình, tự hỏi liệu cậu có bị thương nặng không. Nhưng mặc cho thương tích ra sao, Drizzt thậm chí chẳng bật ra một tiếng kêu đau nào mà lồm cồm đứng dậy, bước trở lại vị trí cũ và bắt đầu tập trung lại từ đầu.</p>
+
+<p>"Nó còn quá nhỏ để làm chuyện đó," một giọng nói cất lên từ phía sau Vierna. Nàng quay người trên ghế và thấy Briza đang đứng sừng sững ngay phía trên, gương mặt người chị cả vẫn mang vẻ cau có quen thuộc.</p>
+
+<p>"Có lẽ vậy," Vierna đáp, "nhưng ta sẽ chẳng thể biết được nếu không cho nó thử."</p>
+
+<p>"Cứ quất roi mỗi khi nó thất bại," Briza đề nghị, rút chiếc roi sáu đầu tàn độc từ thắt lưng ra. Nàng ta nhìn cây roi bằng ánh mắt âu yếm — cứ như thể nó là một con thú cưng — và để một chiếc đầu rắn uốn éo trườn quanh cổ và mặt mình. "Đó là nguồn cảm hứng đấy."</p>
+
+<p>"Cất nó đi," Vierna đáp trả. "Drizzt là do ta nuôi dạy, ta không cần ngươi xen vào giúp sức!"</p>
+
+<p>"Ngươi nên cẩn trọng cách ăn nói với một Đại Tư Tế đấy," Briza cảnh cáo, và tất cả những chiếc đầu rắn — phần nối dài từ ý nghĩ của nàng ta — đều đồng loạt quay phắt về phía Vierna đầy đe dọa.</p>
+
+<p>"Cũng như Mẫu Tộc Trưởng Malice sẽ để mắt xem ngươi can thiệp vào nhiệm vụ của ta ra sao," Vierna nhanh chóng đáp lại.</p>
+
+<p>Nghe nhắc đến Mẫu Tộc Trưởng Malice, Briza liền cất cây roi đi. "Nhiệm vụ của ngươi," nàng ta nhại lại đầy khinh miệt. "Ngươi quá mềm mỏng đối với trọng trách này. Lũ trẻ con nam giới phải bị rèn vào kỷ luật; chúng phải được dạy cho biết thân biết phận." Nhận ra lời đe dọa của Vierna có thể dẫn tới hậu quả khôn lường, người chị cả quay gót bỏ đi.</p>
+
+<p>Vierna mặc cho Briza nói lời sau chót. Người mẫu nuôi quay lại nhìn Drizzt, lúc này vẫn đang cố gắng bay lên tới chỗ pho tượng. "Đủ rồi!" nàng ra lệnh, nhận thấy đứa trẻ đã thấm mệt; cậu hầu như chẳng còn nhấc nổi đôi chân khỏi mặt đất nữa.</p>
+
+<p>"Em sẽ làm được!" Drizzt gắt gỏng đáp trả nàng.</p>
+
+<p>Vierna thích sự quyết tâm của cậu, nhưng không ưa chút nào cái giọng điệu trả treo ấy. Có lẽ lời Briza nói cũng có phần đúng. Vierna giật phắt chiếc roi đầu rắn khỏi thắt lưng. Một chút "cảm hứng" có thể mang lại hiệu quả dài lâu lắm đấy.</p>
+
+<hr class="scene-break">
+
+<p>Ngày hôm sau, Vierna ngồi trong nguyện đường, ngắm nhìn Drizzt miệt mài đánh bóng bức tượng nữ nhân khỏa thân. Cậu đã bay lơ lửng trọn vẹn hai mươi thước bộ ngay trong lần thử đầu tiên của ngày hôm đó.</p>
+
+<p>Vierna không khỏi cảm thấy hụt hẫng khi Drizzt chẳng hề ngoái lại nhìn nàng mà mỉm cười trước thành công ấy. Lúc này nàng thấy cậu đang lơ lửng giữa không trung, đôi tay thoăn thoắt vung chổi nhanh đến nhòe cả mắt. Nhưng rõ rệt hơn hết thảy trong tầm mắt Vierna lại là những vết sẹo hằn trên tấm lưng trần của em trai, dấu tích từ buổi "truyền cảm hứng" giữa hai chị em. Dưới quang phổ hồng ngoại, từng lằn roi hiện lên rành rọt như những vệt sáng ấm nóng, nơi lớp da cách nhiệt đã bị xé toạc đi.</p>
+
+<p>Vierna hiểu rõ cái lợi của việc đánh đập một đứa trẻ, đặc biệt là một bé trai. Hiếm có nam nhân drow nào từng dám giơ vũ khí chống lại một nữ nhân, trừ phi tuân theo mệnh lệnh của một nữ nhân khác. "Chúng ta đã đánh mất bao nhiêu chứ?" Vierna bất giác thốt lên thành lời. "Một kẻ như Drizzt lẽ ra có thể trở thành điều gì lớn lao hơn nữa?"</p>
+
+<p>Vừa nghe chính giọng mình vang lên những lời ấy, Vierna vội vã xua tan thứ ý nghĩ báng bổ khỏi tâm trí. Nàng khao khát trở thành Đại Tư Tế của Nữ Hoàng Nhện, Lolth Tàn Nhẫn. Những suy nghĩ như thế tuyệt đối không phù hợp với quy tắc địa vị của nàng. Nàng phóng ánh nhìn giận dữ về phía cậu em trai nhỏ, trút nỗi tội lỗi của chính mình sang cậu, rồi lại rút món công cụ trừng phạt ra.</p>
+
+<p>Hôm nay nàng sẽ lại phải quất roi Drizzt thêm một lần nữa, vì những ý niệm phạm thượng mà cậu đã khơi gợi trong lòng nàng.</p>
+
+<hr class="scene-break">
+
+<p>Mối quan hệ giữa họ cứ thế tiếp diễn suốt năm năm nữa, với việc Drizzt học những bài học căn bản về cuộc sống trong xã hội drow giữa những chuỗi ngày lau dọn không dứt trong nguyện đường Gia tộc Do'Urden. Ngoài quyền tối thượng của nữ giới drow (một bài học luôn được khắc sâu bằng chiếc roi đầu rắn độc ác), những bài học có sức thuyết phục mạnh mẽ nhất chính là về các tiên tộc trên mặt đất, lũ tiểu tiên. Những đế chế tà ác thường tự trói buộc mình trong mạng nhện thù hận nhắm vào những kẻ thù được dựng lên, và trong suốt lịch sử thế giới, chẳng ai làm điều đó giỏi hơn tộc drow. Ngay từ ngày đầu tiên đủ sức hiểu được tiếng nói, trẻ em drow đã được nhồi nhét rằng mọi điều bất hạnh trong đời chúng đều do lũ tiên mặt đất mà ra.</p>
+
+<p>Mỗi khi nanh độc từ chiếc roi của Vierna xé rách tấm lưng Drizzt, cậu lại gào lên đòi lấy mạng một tên tiểu tiên. Nỗi thù hận được rèn đúc bằng roi vọt hiếm khi nào là một thứ cảm xúc có lý trí.</p>
+        </div>
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+          <a class="nav-btn nav-prev" href="#chapter-4">← Chương 4: Đệ Nhất Gia Tộc</a>
+          <span class="nav-end">Hết Phần Một — Các phần tiếp theo sẽ được dịch và cập nhật sau</span>
+        </nav>
+      </article>
+        
+
+    
+    <section id="glossary" class="glossary-box">
+      <h3>Phụ Lục: Thuật Ngữ &amp; Nhân Vật Chính</h3>
+      <div class="glossary-grid">
+        <div class="glossary-item"><strong>Underdark:</strong> Thế giới ngầm khổng lồ nằm sâu bên dưới bề mặt Forgotten Realms.</div>
+<div class="glossary-item"><strong>Menzoberranzan:</strong> Thành phố của tộc Tiên Hắc Ám drow, nơi sinh ra Drizzt Do&#x27;Urden.</div>
+<div class="glossary-item"><strong>Lolth (Nữ Hoàng Nhện):</strong> Nữ thần hỗn mang tối cao mà xã hội mẫu hệ drow tôn thờ.</div>
+<div class="glossary-item"><strong>Narbondel:</strong> Trụ đá khổng lồ giữa thành phố, được Đại Pháp Sư truyền nhiệt mỗi chu kỳ để đo thời gian.</div>
+<div class="glossary-item"><strong>Mẫu Tộc Trưởng Malice:</strong> Người đứng đầu Gia tộc Do&#x27;Urden (Gia tộc thứ Mười, sau thăng lên thứ Chín).</div>
+<div class="glossary-item"><strong>Zaknafein (Zak):</strong> Bậc Thầy Vũ Khí huyền thoại của Gia tộc Do&#x27;Urden, cha ruột của Drizzt.</div>
+<div class="glossary-item"><strong>Briza, Vierna, Maya:</strong> Ba người chị gái tư tế của Drizzt tại Gia tộc Do&#x27;Urden.</div>
+<div class="glossary-item"><strong>Nalfein &amp; Dinin:</strong> Trưởng Nam và Nhị Nam của Gia tộc Do&#x27;Urden.</div>
+<div class="glossary-item"><strong>Piwafwi:</strong> Áo choàng ma thuật của tộc drow giúp ẩn giấu nhiệt độ cơ thể trước thị giác hồng ngoại.</div>
+<div class="glossary-item"><strong>Yochlol:</strong> Thị Nữ quỷ dữ của Nữ Hoàng Nhện Lolth, thường hiện thân theo triệu hồi của các Đại Tư Tế.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+(function () {
+  const root = document.documentElement;
+  const bookSlug = document.body.dataset.bookSlug || "default";
+  const defaultTitle = document.body.dataset.bookTitle || document.title;
+  const defaultTheme = root.getAttribute("data-theme") || "underdark";
+
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("sidebarBackdrop");
+  const tocToggle = document.getElementById("tocToggle");
+  const tocClose = document.getElementById("tocClose");
+  const themeBtn = document.getElementById("themeBtn");
+  const fontInc = document.getElementById("fontInc");
+  const fontDec = document.getElementById("fontDec");
+  const progressBar = document.getElementById("progressBar");
+  const currentChapterLabel = document.getElementById("currentChapterLabel");
+  const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+  const sections = Array.from(document.querySelectorAll("article.ebook-section, #cover, #glossary"));
+
+  const themes = [
+    { id: "underdark", label: "🌙 Tối" },
+    { id: "sepia", label: "📜 Giấy cổ" },
+    { id: "light", label: "☀️ Sáng" }
+  ];
+
+  const savedTheme = localStorage.getItem("ebook_theme") || defaultTheme;
+  let themeIdx = Math.max(0, themes.findIndex(t => t.id === savedTheme));
+  let fontSize = parseInt(localStorage.getItem("ebook_fontsize") || "19", 10);
+  fontSize = Math.min(26, Math.max(15, isNaN(fontSize) ? 19 : fontSize));
+
+  function applyTheme() {
+    const t = themes[themeIdx];
+    root.setAttribute("data-theme", t.id);
+    if (themeBtn) themeBtn.textContent = t.label;
+    localStorage.setItem("ebook_theme", t.id);
+  }
+
+  function applyFontSize() {
+    root.style.setProperty("--font-size", fontSize + "px");
+    localStorage.setItem("ebook_fontsize", String(fontSize));
+  }
+
+  applyTheme();
+  applyFontSize();
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      applyTheme();
+    });
+  }
+
+  if (fontInc) {
+    fontInc.addEventListener("click", () => {
+      fontSize = Math.min(26, fontSize + 1);
+      applyFontSize();
+    });
+  }
+
+  if (fontDec) {
+    fontDec.addEventListener("click", () => {
+      fontSize = Math.max(15, fontSize - 1);
+      applyFontSize();
+    });
+  }
+
+  function openSidebar() {
+    sidebar.classList.add("open");
+    backdrop.classList.add("open");
+  }
+  function closeSidebar() {
+    sidebar.classList.remove("open");
+    backdrop.classList.remove("open");
+  }
+
+  if (tocToggle) {
+    tocToggle.addEventListener("click", () => {
+      sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
+    });
+  }
+  if (tocClose) tocClose.addEventListener("click", closeSidebar);
+  if (backdrop) backdrop.addEventListener("click", closeSidebar);
+  tocLinks.forEach(link => link.addEventListener("click", closeSidebar));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSidebar();
+    if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
+    }
+  });
+
+  const scrollKey = "ebook_scroll_" + bookSlug;
+  let saveTimer = null;
+
+  function updateScrollUI() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(2) + "%";
+
+    let activeId = "cover";
+    let activeTitle = defaultTitle;
+    for (const sec of sections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 140) {
+        activeId = sec.id;
+        activeTitle =
+          sec.getAttribute("data-title") ||
+          (sec.id === "glossary" ? "Phụ Lục: Thuật Ngữ" : defaultTitle);
+      }
+    }
+    if (currentChapterLabel) currentChapterLabel.textContent = activeTitle;
+    tocLinks.forEach(link => {
+      link.classList.toggle("active", link.dataset.target === activeId);
+    });
+
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      localStorage.setItem(scrollKey, String(Math.round(scrollTop)));
+    }, 250);
+  }
+
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  if (!window.location.hash) {
+    const saved = parseInt(localStorage.getItem(scrollKey) || "0", 10);
+    if (saved > 120) {
+      window.scrollTo({ top: saved, behavior: "instant" });
+    }
+  }
+})();
+
+  </script>
+</body>
+</html>
